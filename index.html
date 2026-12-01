@@ -180,6 +180,10 @@ h3{font-size:20px;line-height:1.2}
 .tq-s b{font-family:var(--head);font-weight:600;font-size:clamp(20px,2.2vw,28px);line-height:1.15}
 .tq-s span{font-size:16px;line-height:1.5;color:var(--muted-l);max-width:52ch}
 .tq-a .btn{margin-top:auto}
+.tq-cta{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.tq-cta .btn{margin-top:0}
+.tq-more{color:#fff;font-weight:700;font-size:15px;text-underline-offset:4px}
+.tq-more:hover{color:var(--accent)}
 @media(max-width:899px){.tq-b.is-on .tq-ar{transform:rotate(90deg)}}
 @media(min-width:900px){.tq{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 20px}.tq-b{grid-column:1}.tq-a{grid-column:2;grid-row:1/span 6;padding:40px 44px}
 .tq-b:nth-of-type(1){grid-row:1}.tq-b:nth-of-type(2){grid-row:2}.tq-b:nth-of-type(3){grid-row:3}.tq-b:nth-of-type(4){grid-row:4}.tq-b:nth-of-type(5){grid-row:5}.tq-b:nth-of-type(6){grid-row:6}}
@@ -430,19 +434,19 @@ footer .brand img{width:26px;height:26px}
       <div class="tq-a" id="tqa2" role="region" aria-labelledby="tqb2" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Трафік</b><span>Реклама в Meta, Google і LinkedIn. По кожному каналу окрема ціна заявки.</span></li></ul>
-        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+        <div class="tq-cta"><a class="btn btn-primary" href="#contact">Обговорити задачу</a><a class="tq-more" href="traffic.html">Докладніше про трафік <span aria-hidden="true">→</span></a></div>
       </div>
       <button class="tq-b" type="button" id="tqb3" aria-controls="tqa3" aria-expanded="false"><span class="tq-n">3</span><span class="tq-t">«Хочу, щоб нас знали і довіряли»</span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa3" role="region" aria-labelledby="tqb3" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Продюсування</b><span>YouTube, Instagram, TikTok: сценарії, зйомка, монтаж і ведення акаунтів.</span></li></ul>
-        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+        <div class="tq-cta"><a class="btn btn-primary" href="#contact">Обговорити задачу</a><a class="tq-more" href="production.html">Докладніше про SMM і продюсування <span aria-hidden="true">→</span></a></div>
       </div>
       <button class="tq-b" type="button" id="tqb4" aria-controls="tqa4" aria-expanded="false"><span class="tq-n">4</span><span class="tq-t">«Потрібні B2B-клієнти»</span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa4" role="region" aria-labelledby="tqb4" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Outreach</b><span>Холодні розсилки в LinkedIn та email: знаходимо контакти і пишемо першими.</span></li></ul>
-        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+        <div class="tq-cta"><a class="btn btn-primary" href="#contact">Обговорити задачу</a><a class="tq-more" href="outreach.html">Докладніше про outreach <span aria-hidden="true">→</span></a></div>
       </div>
       <button class="tq-b" type="button" id="tqb5" aria-controls="tqa5" aria-expanded="false"><span class="tq-n">5</span><span class="tq-t">«Хочу, щоб нас радив ChatGPT»</span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa5" role="region" aria-labelledby="tqb5" hidden>
@@ -582,6 +586,7 @@ footer .brand img{width:26px;height:26px}
     </div>
     <form class="form reveal" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="leadForm">
       <input type="hidden" name="form-name" value="lead">
+      <input type="hidden" name="service" value="Головна">
       <p class="hidden"><label>Не заповнюйте: <input name="bot-field"></label></p>
       <div class="fields" style="display:grid;gap:14px">
         <label>Ім’я<input name="name" autocomplete="name" required></label>
