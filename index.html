@@ -74,11 +74,11 @@ h3{font-size:20px;line-height:1.2}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero .lead{color:rgba(255,255,255,.86)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:56px;background:var(--line-l);border:1px solid var(--line-l);border-radius:var(--r);overflow:hidden}
-.stat{background:rgba(12,13,16,.72);padding:20px 18px}
-.stat b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(24px,3vw,34px);color:#fff}
-.stat span{display:block;margin-top:6px;font-size:14px;color:var(--muted-l);line-height:1.4}
-@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:26px 24px}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 24px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
+.stat{min-width:0}
+.stat b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1;color:#fff;white-space:nowrap}
+.stat span{display:block;margin-top:10px;font-size:14px;color:rgba(255,255,255,.72);line-height:1.4;max-width:24ch}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr);gap:40px;padding-top:36px}}
 
 /* manifesto */
 .manifest-head{display:grid;gap:24px}
@@ -142,29 +142,47 @@ h3{font-size:20px;line-height:1.2}
 .step h3{margin-bottom:10px}
 .step p{color:var(--muted-l);font-size:15.5px}
 .step .when{display:block;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tl{display:grid;gap:22px;margin-top:48px}
+.tl-s{min-width:0;padding-left:18px;border-left:3px solid var(--accent)}
+.tl-s .when{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tl-bar{display:none}
+.tl-s h3{display:flex;align-items:baseline;gap:10px;margin:8px 0 6px}
+.tl-s h3 .n{font-family:var(--head);color:var(--accent)}
+.tl-s p{color:var(--muted-l);font-size:15.5px}
+@media(min-width:860px){
+  .tl{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .tl-s{display:flex;flex-direction:column;padding:0 32px 0 0;border-left:0}
+  .tl-bar{display:block;order:-1;position:relative;height:2px;margin:6px -32px 26px 0;background:var(--accent)}
+  .tl-bar::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--ink)}
+  .tl-bar.go{background:linear-gradient(to right,var(--accent),rgba(239,95,24,0))}
+  .tl-s h3{margin:10px 0 8px;font-size:20px;white-space:nowrap}
+  .tl-s p{font-size:15px}
+}
 
 /* services */
 .svc-head{max-width:760px}
-.levels{display:grid;gap:16px;margin-top:44px;counter-reset:l}
-@media(min-width:960px){.levels{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.lvl-top{min-height:76px}}
-.levels>*{min-width:0}
-.lvl{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 28px;display:flex;flex-direction:column;gap:22px}
-.lvl-2{background:var(--cream-2)}
-.lvl-3{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lvl-top{display:flex;gap:14px;align-items:center}
-.lvl-n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--head);font-size:17px}
-.lvl-k{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.lvl h3{font-size:clamp(19px,1.8vw,23px);margin-top:4px}
-.svc{list-style:none;display:flex;flex-direction:column}
-.svc li{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.lvl-3 .svc li{border-color:var(--line-l)}
-.svc b{font-family:var(--head);font-weight:600;font-size:16px}
-.svc span{font-size:14.5px;line-height:1.45;color:var(--muted)}
-.lvl-3 .svc span{color:var(--muted-l)}
-.lvl-for{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--text)}
-.lvl-3 .lvl-for{border-color:var(--line-l);color:#fff}
-.svc-cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:24px;padding:22px 24px;border:1px dashed var(--line);border-radius:var(--r)}
-.svc-cta p{font-size:16.5px;max-width:60ch}
+.tq{display:grid;gap:10px;margin-top:36px}
+.tq>*{min-width:0}
+.tq-b{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--paper);color:var(--text);font:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tq-b:hover{border-color:var(--accent)}
+.tq-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tq-n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--head);font-size:13px}
+.tq-t{flex:1;min-width:0;font-family:var(--head);font-weight:600;font-size:clamp(15px,1.4vw,18px);line-height:1.25}
+.tq-ar{flex:none;color:var(--accent);font-size:20px;line-height:1;opacity:0;transition:opacity .2s}
+.tq-b.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tq-b.is-on .tq-n{background:var(--accent);color:#fff}
+.tq-b.is-on .tq-ar{opacity:1}
+.tq-a{background:var(--ink);color:#fff;border-radius:var(--r);padding:26px 24px 28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.tq-a[hidden]{display:none}
+.tq-lvl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.tq-s{list-style:none;display:flex;flex-direction:column;gap:18px;width:100%}
+.tq-s li{display:flex;flex-direction:column;gap:6px}
+.tq-s b{font-family:var(--head);font-weight:600;font-size:clamp(20px,2.2vw,28px);line-height:1.15}
+.tq-s span{font-size:16px;line-height:1.5;color:var(--muted-l);max-width:52ch}
+.tq-a .btn{margin-top:auto}
+@media(max-width:899px){.tq-b.is-on .tq-ar{transform:rotate(90deg)}}
+@media(min-width:900px){.tq{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 20px}.tq-b{grid-column:1}.tq-a{grid-column:2;grid-row:1/span 6;padding:40px 44px}
+.tq-b:nth-of-type(1){grid-row:1}.tq-b:nth-of-type(2){grid-row:2}.tq-b:nth-of-type(3){grid-row:3}.tq-b:nth-of-type(4){grid-row:4}.tq-b:nth-of-type(5){grid-row:5}.tq-b:nth-of-type(6){grid-row:6}}
 .quote{font-family:var(--head);font-weight:500;font-size:18px;margin-top:28px}
 
 /* team */
@@ -302,16 +320,45 @@ footer .brand img{width:26px;height:26px}
 .cl-legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
 .cl-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:-1px}
 .cl-legend i.h{background:none;border:1.5px dashed var(--accent)}
-.cl-groups{display:grid;gap:18px}
-@media(min-width:560px){.cl-groups{grid-template-columns:1fr 1fr}}
-.cl-group{border-top:2px solid var(--ink);padding-top:10px;min-width:0}
+.cl-groups{--fs:9%;display:flex;flex-direction:column;align-items:center;gap:4px;container-type:inline-size}
+@media(max-width:560px){.cl-groups{--fs:6%}}
+.cl-group{position:relative;width:calc(100% - var(--i,0)*var(--fs));min-width:0;padding:14px 22px 16px;text-align:center;background:var(--cream-2);border-radius:10px}
+@supports (width:1cqw){
+  .cl-group{background:none;border-radius:0;padding:14px calc(4.5cqw + 12px) 16px}
+  .cl-group::before{content:"";position:absolute;inset:0;background:var(--cream-2);clip-path:polygon(0 0,100% 0,calc(100% - 4.5cqw) 100%,4.5cqw 100%)}
+  @media(max-width:560px){.cl-group{padding:12px calc(3cqw + 10px) 14px}.cl-group::before{clip-path:polygon(0 0,100% 0,calc(100% - 3cqw) 100%,3cqw 100%)}}
+}
+.cl-group>*{position:relative}
 .cl-group h4{font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.cl-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cl-group h4 .cl-n{color:var(--accent);margin-right:8px}
+.cl-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .cl-pill{font-size:13px;font-weight:600;line-height:1.2;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:background .2s,color .2s,border-color .2s}
 .cl-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .cl-pill.hyp{border:1.5px dashed var(--accent);color:var(--accent);padding:5.5px 9.5px}
 .cl-note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
 .cl-note b{color:var(--accent)}
+.cl-legend{font-weight:700;color:var(--text)}
+.cl-map.compact .cl-pill:not(.on):not(.hyp){display:none}
+.cl-map.compact .cl-group.empty{display:none}
+.cl-map.compact .cl-pill{font-size:15px;padding:9px 14px}
+.cl-map.compact .cl-pill.hyp{padding:8.5px 13.5px}
+.cl-more{margin-top:16px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cl-more:hover{color:var(--accent)}
+.cl-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* vlad popup */
+.vp{position:fixed;right:16px;bottom:16px;z-index:45;width:min(340px,calc(100vw - 32px));display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px;background:var(--ink-2);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:var(--r);box-shadow:0 24px 60px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.vp[hidden]{display:none}
+.vp.show{opacity:1;transform:none;pointer-events:auto}
+.vp-ava{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#eef0f4;box-shadow:0 0 0 2px var(--accent)}
+.vp-t{min-width:0;padding-right:18px}
+.vp-t b{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.vp-t p{margin-top:4px;font-size:14.5px;line-height:1.4;font-weight:600}
+.vp-btn{grid-column:1/-1;padding:12px 18px;font-size:15px}
+.vp-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--muted-l);font-size:22px;line-height:1;cursor:pointer}
+.vp-x:hover{color:#fff}
+.vp-x:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:560px){.vp{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px}.vp-ava{width:44px;height:44px}.vp-t{padding-right:0}.vp-t b{font-size:10.5px}.vp-t p{font-size:13px;line-height:1.3;margin-top:2px}.vp-btn{grid-column:auto;padding:10px 14px;font-size:14px}.vp-l{display:none}.vp-x{top:-12px;right:-6px;width:28px;height:28px;font-size:18px;background:var(--ink-3);border:1px solid rgba(255,255,255,.18);color:#fff}}
+@media(prefers-reduced-motion:reduce){.vp{transition:none}}
 </style>
 </head>
 <body>
@@ -320,9 +367,9 @@ footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <a class="brand" href="#"><img src="img/logo.png" alt="" width="34" height="34">KZN Rise</a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#cases">Кейси</a>
       <a href="#services">Послуги</a>
       <a href="#process">Як працюємо</a>
+      <a href="#cases">Кейси</a>
       <a href="#faq">Питання</a>
     </nav>
     <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
@@ -355,7 +402,7 @@ footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">Де губляться гроші</div>
-      <h2>Куди зникає рекламний бюджет</h2>
+      <h2 style="max-width:20ch">Чому ваш маркетинг може не працювати?</h2>
     </div>
     <div class="pains reveal">
       <div class="pain"><div class="n">1</div><h3>Канали обрані навмання</h3><p>Запускають те, що робить конкурент або порадив знайомий. Ваш клієнт тим часом сидить в іншому місці.</p></div>
@@ -365,23 +412,49 @@ footer .brand img{width:26px;height:26px}
   </div>
 </section>
 
-<!-- 2. Cases: підбір зв'язки на реальних клієнтах -->
-<section id="cases">
+<!-- 6. Services -->
+<section id="services">
   <div class="wrap">
-    <div class="manifest-head reveal">
-      <div>
-        <div class="eyebrow">Наш підхід і кейси</div>
-        <h2>Універсального підходу немає</h2>
-      </div>
-      <p class="belief">Шість реальних бізнесів, шість різних зв’язок. Оберіть клієнта і подивіться, з чого зібрана його.</p>
+    <div class="svc-head reveal">
+      <div class="eyebrow">Послуги</div>
+      <h2>Оберіть свою задачу</h2>
     </div>
-    <div class="cl-tabs" role="tablist" aria-label="Клієнти" id="clTabs"></div>
-    <div class="cl-panel">
-      <article class="cl-case" id="clCase" aria-live="polite"></article>
-      <div class="cl-map">
-        <div class="cl-map-h"><h3 id="clMapH">Зв’язка клієнта</h3><div class="cl-legend" id="clLegend"></div></div>
-        <div class="cl-groups" id="clGroups"></div>
-        <p class="cl-note" id="clNote"></p>
+    <div class="tq reveal" id="tq">
+      <button class="tq-b is-on" type="button" id="tqb1" aria-controls="tqa1" aria-expanded="true"><span class="tq-n">1</span><span class="tq-t">«Не розумію, що з маркетингу зараз працює»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa1" role="region" aria-labelledby="tqb1">
+        <div class="tq-lvl">Рівень 1 · Мислення</div>
+        <ul class="tq-s"><li><b>Аудит маркетингу</b><span>Розбираємо ваш маркетинг до дрібниць і показуємо, де губляться заявки.</span></li><li><b>Стратегія</b><span>План каналів і бюджету під вашу ціну заявки.</span></li></ul>
+        <a class="btn btn-primary" href="#contact">Замовити аудит</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb2" aria-controls="tqa2" aria-expanded="false"><span class="tq-n">2</span><span class="tq-t">«Потрібні заявки вже зараз»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa2" role="region" aria-labelledby="tqb2" hidden>
+        <div class="tq-lvl">Рівень 2 · Інструменти</div>
+        <ul class="tq-s"><li><b>Трафік</b><span>Реклама в Meta, Google і LinkedIn. По кожному каналу окрема ціна заявки.</span></li></ul>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb3" aria-controls="tqa3" aria-expanded="false"><span class="tq-n">3</span><span class="tq-t">«Хочу, щоб нас знали і довіряли»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa3" role="region" aria-labelledby="tqb3" hidden>
+        <div class="tq-lvl">Рівень 2 · Інструменти</div>
+        <ul class="tq-s"><li><b>Продюсування</b><span>YouTube, Instagram, TikTok: сценарії, зйомка, монтаж і ведення акаунтів.</span></li></ul>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb4" aria-controls="tqa4" aria-expanded="false"><span class="tq-n">4</span><span class="tq-t">«Потрібні B2B-клієнти»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa4" role="region" aria-labelledby="tqb4" hidden>
+        <div class="tq-lvl">Рівень 2 · Інструменти</div>
+        <ul class="tq-s"><li><b>Outreach</b><span>Холодні розсилки в LinkedIn та email: знаходимо контакти і пишемо першими.</span></li></ul>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb5" aria-controls="tqa5" aria-expanded="false"><span class="tq-n">5</span><span class="tq-t">«Хочу, щоб нас радив ChatGPT»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa5" role="region" aria-labelledby="tqb5" hidden>
+        <div class="tq-lvl">Рівень 2 · Інструменти</div>
+        <ul class="tq-s"><li><b>Видимість у ШІ</b><span>Щоб ChatGPT, Gemini і Perplexity радили саме вас.</span></li><li><b>Реклама в ChatGPT</b><span>Новий канал, де конкурентів поки мало.</span></li></ul>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb6" aria-controls="tqa6" aria-expanded="false"><span class="tq-n">6</span><span class="tq-t">«Заявки є, але вони губляться»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa6" role="region" aria-labelledby="tqb6" hidden>
+        <div class="tq-lvl">Рівень 3 · Рішення</div>
+        <ul class="tq-s"><li><b>Автоматизації</b><span>CRM, чат-боти і обробка заявок без ручної роботи.</span></li><li><b>Сайти і лендинги</b><span>Сторінки, які перетворюють трафік на звернення.</span></li><li><b>Застосунки</b><span>Власний продукт для клієнтів або команди.</span></li></ul>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
       </div>
     </div>
   </div>
@@ -392,58 +465,36 @@ footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">Як працюємо</div>
-      <h2>Від розбору до ціни заявки за 30 днів</h2>
+      <h2>За 30 днів знаходимо вашу найдешевшу заявку</h2>
     </div>
-    <div class="steps">
-      <div class="step reveal"><span class="n">1</span><h3>Розбір</h3><p>Дзвінок на 10 хвилин і бриф: що продаєте, який чек, хто клієнт, що вже працює.</p><span class="when">День 1</span></div>
-      <div class="step reveal"><span class="n">2</span><h3>Маркетинг-мікс</h3><p>Обираємо 3-5 інструментів і 2-3 входи: масова заявка, великий чек, прозора ціна.</p><span class="when">День 2</span></div>
-      <div class="step reveal"><span class="n">3</span><h3>Тест</h3><p>Невеликий бюджет. У кожного каналу своя мітка, усі заявки в одній таблиці.</p><span class="when">Тижні 1-4</span></div>
-      <div class="step reveal"><span class="n">4</span><h3>Масштаб</h3><p>Вимикаємо дороге. Додаємо бюджет туди, де заявка найдешевша.</p><span class="when">Далі щомісяця</span></div>
+    <div class="tl reveal">
+      <div class="tl-s"><span class="when">День 1</span><i class="tl-bar"></i><h3><span class="n">1</span>Розбір</h3><p>Дзвінок на 10 хвилин і бриф: що продаєте, який чек, хто клієнт, що вже працює.</p></div>
+      <div class="tl-s"><span class="when">День 2</span><i class="tl-bar"></i><h3><span class="n">2</span>Маркетинг-мікс</h3><p>Обираємо 3-5 інструментів і 2-3 входи: масова заявка, великий чек, прозора ціна.</p></div>
+      <div class="tl-s"><span class="when">Тижні 1-4</span><i class="tl-bar"></i><h3><span class="n">3</span>Тест</h3><p>Невеликий бюджет. У кожного каналу своя мітка, усі заявки в одній таблиці.</p></div>
+      <div class="tl-s"><span class="when">Далі щомісяця</span><i class="tl-bar go"></i><h3><span class="n">4</span>Масштаб</h3><p>Вимикаємо дороге. Додаємо бюджет туди, де заявка найдешевша.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 6. Services -->
-<section id="services">
+<!-- 2. Cases: підбір зв'язки на реальних клієнтах -->
+<section id="cases">
   <div class="wrap">
-    <div class="svc-head reveal">
-      <div class="eyebrow">Послуги</div>
-      <h2>Три рівні роботи з бізнесом</h2>
-      <p class="lead muted">Можна почати з аудиту, з одного каналу або одразу з готової системи. Кожен наступний рівень спирається на попередній.</p>
+    <div class="manifest-head reveal">
+      <div>
+        <div class="eyebrow">Наш підхід і кейси</div>
+        <h2>Як це працює у наших клієнтів</h2>
+      </div>
+      <p class="belief">Шість реальних бізнесів, шість різних зв’язок.</p>
     </div>
-    <div class="levels">
-      <article class="lvl reveal">
-        <div class="lvl-top"><span class="lvl-n">1</span><div><div class="lvl-k">Мислення</div><h3>Зрозуміти, де гроші</h3></div></div>
-        <ul class="svc">
-          <li><b>Стратегія</b><span>Аналіз ринку, конкурентів і бізнесу. План каналів і бюджету під вашу ціну заявки.</span></li>
-          <li><b>Аудит маркетингу</b><span>Розбираємо ваш маркетинг до дрібниць і показуємо, де губляться заявки. Виправляєте самі або разом з нами.</span></li>
-        </ul>
-        <p class="lvl-for">Для тих, хто хоче спершу розібратися, а потім вкладати</p>
-      </article>
-      <article class="lvl lvl-2 reveal">
-        <div class="lvl-top"><span class="lvl-n">2</span><div><div class="lvl-k">Інструменти</div><h3>Привести заявки</h3></div></div>
-        <ul class="svc">
-          <li><b>Продюсування</b><span>YouTube, Instagram, TikTok: сценарії, зйомка, монтаж і ведення акаунтів.</span></li>
-          <li><b>Трафік</b><span>Реклама в Meta, Google і LinkedIn з окремою ціною заявки по кожному каналу.</span></li>
-          <li><b>Видимість у ШІ</b><span>Щоб ChatGPT, Gemini і Perplexity радили саме вас.</span></li>
-          <li><b>Реклама в ChatGPT</b><span>Новий канал, де конкурентів поки мало.</span></li>
-          <li><b>Outreach</b><span>Холодні розсилки в LinkedIn та email для B2B.</span></li>
-        </ul>
-        <p class="lvl-for">Для тих, кому заявки потрібні вже зараз</p>
-      </article>
-      <article class="lvl lvl-3 reveal">
-        <div class="lvl-top"><span class="lvl-n">3</span><div><div class="lvl-k">Рішення</div><h3>Побудувати систему</h3></div></div>
-        <ul class="svc">
-          <li><b>Автоматизації</b><span>CRM, чат-боти і обробка заявок без ручної роботи.</span></li>
-          <li><b>Сайти і лендинги</b><span>Сторінки, які перетворюють трафік на звернення.</span></li>
-          <li><b>Розробка застосунків</b><span>Власний продукт для ваших клієнтів або команди.</span></li>
-        </ul>
-        <p class="lvl-for">Для тих, хто хоче, щоб маркетинг працював як система</p>
-      </article>
-    </div>
-    <div class="svc-cta reveal">
-      <p>Не знаєте, з чого почати? Почніть з аудиту: покажемо, де ви зараз втрачаєте заявки.</p>
-      <a class="btn btn-primary" href="#contact">Замовити аудит</a>
+    <div class="cl-tabs" role="tablist" aria-label="Клієнти" id="clTabs"></div>
+    <div class="cl-panel">
+      <article class="cl-case" id="clCase" aria-live="polite"></article>
+      <div class="cl-map compact" id="clMap">
+        <div class="cl-map-h"><h3 id="clMapH">Зв’язка клієнта</h3><div class="cl-legend" id="clLegend"></div></div>
+        <div class="cl-groups" id="clGroups"></div>
+        <p class="cl-note" id="clNote"></p>
+        <button type="button" class="cl-more" id="clMore" aria-expanded="false">Показати всі інструменти</button>
+      </div>
     </div>
   </div>
 </section>
@@ -453,8 +504,8 @@ footer .brand img{width:26px;height:26px}
   <div class="wrap">
     <div class="team-head reveal">
       <div class="eyebrow">Команда і продакшн</div>
-      <h2>Повний цикл в одній команді</h2>
-      <p class="lead muted">Стратегія, зйомка, монтаж, реклама і звіти в одних руках. Від вас потрібно до 8 годин на місяць.</p>
+      <h2 style="max-width:22ch">Наша команда відповідає за&nbsp;найнижчу ціну заявки</h2>
+      <p class="lead muted">Кожен веде свою частину роботи, і всі разом відповідають за те, скільки коштує ваша заявка. Від вас потрібно до 8 годин на місяць.</p>
     </div>
     <div class="people reveal">
       <article class="person">
@@ -493,10 +544,6 @@ footer .brand img{width:26px;height:26px}
           <ul class="p-tags"><li>Сценарії</li><li>Зйомки</li><li>Reels</li></ul>
         </div>
       </article>
-    </div>
-    <div class="prod-line reveal">
-      <span class="pl-k">Продакшн</span>
-      <span>Разом з Ірою працюють режисер, оператор і монтажер. Знімаємо під ключ: відео для YouTube, Reels, обкладинки і рекламні креативи.</span>
     </div>
       </div>
 </section>
@@ -556,18 +603,25 @@ footer .brand img{width:26px;height:26px}
   </div>
 </footer>
 
+<aside class="vp" id="vp" aria-label="Пропозиція від Влада" hidden>
+  <button class="vp-x" type="button" id="vpX" aria-label="Закрити">×</button>
+  <img class="vp-ava" src="img/vlad-ava.webp" alt="Влад, засновник KZN Rise" width="56" height="56">
+  <div class="vp-t"><b>Влад · засновник KZN Rise</b><p>Підберу зв’язку з найдешевшою заявкою саме для вашого бізнесу.</p></div>
+  <a class="btn btn-primary vp-btn" href="#contact">Підібрати<span class="vp-l">&nbsp;рішення</span></a>
+</aside>
+
 <script>
 (function(){
   var top=document.getElementById('top');
   function onScroll(){top.classList.toggle('scrolled',window.scrollY>40)}
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
-  var groups={trust:'Довіра',demand:'Попит',ai:'Рекомендації ШІ',conv:'Заявка і облік'};
+  var groups={trust:'Довіра',demand:'Попит',lead:'Заявка',acc:'Облік'};
   var tools=[
-    ['yt','trust','YouTube-канал'],['short','trust','Shorts, Reels, TikTok'],['pod','trust','Подкасти'],['ig','trust','Упаковка Instagram'],
-    ['meta','demand','Таргет Meta'],['google','demand','Google пошук і Карти'],['li','demand','LinkedIn'],['tg','demand','Telegram-канали'],['mkt','demand','Майданчики і партнери'],
-    ['ai1','ai','ChatGPT, Gemini, Perplexity'],['ai2','ai','Google AI Overviews'],['ai3','ai','Згадки і відгуки'],
-    ['site','conv','Сайт або лендинг'],['quiz','conv','Квіз'],['bot','conv','ШІ-менеджер у Direct'],['crm','conv','CRM і облік заявок'],['rt','conv','Ретаргет і база']
+    ['yt','trust','YouTube-канал'],['short','trust','Shorts, Reels, TikTok'],['pod','trust','Подкасти'],['ig','trust','Упаковка Instagram'],['ai3','trust','Згадки і відгуки'],
+    ['google','demand','Google пошук і Карти'],['meta','demand','Таргет Meta'],['li','demand','LinkedIn'],['tg','demand','Telegram-канали'],['mkt','demand','Майданчики і партнери'],['ai1','demand','ChatGPT, Gemini, Perplexity'],['ai2','demand','Google AI Overviews'],
+    ['site','lead','Сайт або лендинг'],['quiz','lead','Квіз'],['bot','lead','ШІ-менеджер у Direct'],
+    ['crm','acc','CRM і облік заявок'],['rt','acc','Ретаргет і база']
   ];
   var yInside='Зв’язка в одному каналі. <b>Стратегію, сценарії, зйомку, монтаж і обкладинки</b> робить наша команда.';
   var clients=[
@@ -604,7 +658,7 @@ footer .brand img{width:26px;height:26px}
       mapH=document.getElementById('clMapH'),legend=document.getElementById('clLegend'),noteEl=document.getElementById('clNote');
   Object.keys(groups).forEach(function(g){
     var d=document.createElement('div');d.className='cl-group';
-    d.innerHTML='<h4>'+groups[g]+'</h4>';
+    d.innerHTML='<h4><span class="cl-n"></span>'+groups[g]+'</h4>';
     var w=document.createElement('div');w.className='cl-pills';
     tools.filter(function(t){return t[1]===g}).forEach(function(t){
       var el=document.createElement('span');el.className='cl-pill';el.dataset.id=t[0];el.textContent=t[2];w.appendChild(el);
@@ -615,7 +669,24 @@ footer .brand img{width:26px;height:26px}
     [].forEach.call(gWrap.querySelectorAll('.cl-pill'),function(el){
       el.classList.remove('on','hyp');if(ids.indexOf(el.dataset.id)>-1)el.classList.add(cls);
     });
+    [].forEach.call(gWrap.querySelectorAll('.cl-group'),function(g){g.classList.toggle('empty',!g.querySelector('.on,.hyp'))});
+    legend.textContent=ids.length+' з '+tools.length+' інструментів';
+    layout();
   }
+  var mapEl=document.getElementById('clMap'),moreEl=document.getElementById('clMore');
+  function layout(){
+    var k=0,compact=mapEl.classList.contains('compact');
+    [].forEach.call(gWrap.children,function(g){
+      if(compact&&g.classList.contains('empty'))return;
+      g.style.setProperty('--i',k);g.querySelector('.cl-n').textContent=k+1;k++;
+    });
+  }
+  moreEl.addEventListener('click',function(){
+    var open=mapEl.classList.toggle('compact')===false;
+    layout();
+    moreEl.setAttribute('aria-expanded',open?'true':'false');
+    moreEl.textContent=open?'Показати тільки зв’язку':'Показати всі інструменти';
+  });
   function caseHTML(c){
     var h='<span class="niche-l">'+c.niche+'</span><h3>'+c.title+'</h3>';
     h+='<div class="cl-big"><b>'+c.big+'</b><span>'+c.bigl+'</span></div>';
@@ -672,6 +743,29 @@ footer .brand img{width:26px;height:26px}
       .then(function(r){if(!r.ok)throw 0;form.classList.add('sent')})
       .catch(function(){btn.disabled=false;btn.textContent='Не вдалося надіслати. Телефон: +38 093 015 18 79'});
   });
+})();
+</script>
+<script>
+(function(){
+  var tq=document.getElementById('tq');if(!tq)return;
+  var bs=tq.querySelectorAll('.tq-b');
+  [].forEach.call(bs,function(b){b.addEventListener('click',function(){
+    [].forEach.call(bs,function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-expanded',on?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  });});
+})();
+</script>
+<script>
+(function(){
+  var vp=document.getElementById('vp'),ct=document.getElementById('contact');if(!vp)return;
+  var closed=false,atForm=false,PAUSE=120000,timer=null;
+  function reopenIn(ms){clearTimeout(timer);timer=setTimeout(function(){closed=false;try{sessionStorage.removeItem('vpClosedAt')}catch(e){}upd()},Math.max(0,ms))}
+  try{var t=+sessionStorage.getItem('vpClosedAt')||0;if(t&&Date.now()-t<PAUSE){closed=true;reopenIn(PAUSE-(Date.now()-t))}}catch(e){}
+  vp.hidden=false;
+  function upd(){vp.classList.toggle('show',!closed&&!atForm&&window.scrollY>500)}
+  window.addEventListener('scroll',upd,{passive:true});
+  if(ct&&'IntersectionObserver' in window){new IntersectionObserver(function(es){atForm=es[0].isIntersecting;upd()},{threshold:.15}).observe(ct)}
+  document.getElementById('vpX').addEventListener('click',function(){closed=true;upd();try{sessionStorage.setItem('vpClosedAt',String(Date.now()))}catch(e){}reopenIn(PAUSE)});
+  upd();
 })();
 </script>
 </body>
