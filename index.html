@@ -143,26 +143,28 @@ h3{font-size:20px;line-height:1.2}
 .step p{color:var(--muted-l);font-size:15.5px}
 .step .when{display:block;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 
-/* transparency */
-.tr-grid{display:grid;gap:40px;align-items:center}
-@media(min-width:1000px){.tr-grid{grid-template-columns:.85fr 1.15fr}}
-.report{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px;box-shadow:0 30px 60px -30px rgba(12,13,16,.45)}
-.report-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.report-h b{font-family:var(--head);font-weight:600;font-size:17px}
-.report-h span{font-size:13px;color:var(--muted-l)}
-.tbl{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
-th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-l);padding:10px 8px;border-bottom:1px solid var(--line-l)}
-td{padding:12px 8px;border-bottom:1px solid var(--line-l);font-variant-numeric:tabular-nums}
-td.num,th.num{text-align:right}
-tr.best td{color:#fff}
-tr.best td:last-child{color:var(--accent);font-weight:800}
-tr.total td{font-weight:800;border-bottom:0}
-.report-f{margin-top:14px;font-size:13.5px;color:var(--muted-l)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
-.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:16px 14px}
-.kpi b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(16px,2vw,22px);white-space:nowrap}
-.kpi span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:4px}
+/* services */
+.svc-head{max-width:760px}
+.levels{display:grid;gap:16px;margin-top:44px;counter-reset:l}
+@media(min-width:960px){.levels{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.lvl{min-height:460px}.lvl-2{min-height:600px}.lvl-3{min-height:700px}}
+.levels>*{min-width:0}
+.lvl{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 28px;display:flex;flex-direction:column;gap:22px}
+.lvl-2{background:var(--cream-2)}
+.lvl-3{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lvl-top{display:flex;gap:14px;align-items:center}
+.lvl-n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--head);font-size:17px}
+.lvl-k{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lvl h3{font-size:clamp(19px,1.8vw,23px);margin-top:4px}
+.svc{list-style:none;display:flex;flex-direction:column}
+.svc li{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.lvl-3 .svc li{border-color:var(--line-l)}
+.svc b{font-family:var(--head);font-weight:600;font-size:16px}
+.svc span{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.lvl-3 .svc span{color:var(--muted-l)}
+.lvl-for{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--text)}
+.lvl-3 .lvl-for{border-color:var(--line-l);color:#fff}
+.svc-cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:24px;padding:22px 24px;border:1px dashed var(--line);border-radius:var(--r)}
+.svc-cta p{font-size:16.5px;max-width:60ch}
 .quote{font-family:var(--head);font-weight:500;font-size:18px;margin-top:28px}
 
 /* team */
@@ -319,6 +321,7 @@ footer .brand img{width:26px;height:26px}
     <a class="brand" href="#"><img src="img/logo.png" alt="" width="34" height="34">KZN Rise</a>
     <nav class="nav" aria-label="Розділи">
       <a href="#cases">Кейси</a>
+      <a href="#services">Послуги</a>
       <a href="#process">Як працюємо</a>
       <a href="#faq">Питання</a>
     </nav>
@@ -400,34 +403,47 @@ footer .brand img{width:26px;height:26px}
   </div>
 </section>
 
-<!-- 6. Transparency -->
-<section>
-  <div class="wrap tr-grid">
-    <div class="reveal">
-      <div class="eyebrow">Прозорість</div>
-      <h2>Ціна кожної заявки на виду</h2>
-      <p class="lead muted">Щопонеділка ви отримуєте одну таблицю: скільки витрачено, скільки заявок і скільки коштував клієнт з кожного каналу. Видно, що вимикати, а куди додати бюджет.</p>
-      <div class="kpis">
-        <div class="kpi"><b>6-8%</b><span>CTR обкладинок YouTube</span></div>
-        <div class="kpi"><b>35-45%</b><span>утримання експертних відео</span></div>
-        <div class="kpi"><b>25-30%</b><span>глядачів повертаються щомісяця</span></div>
-      </div>
-      <p class="quote">«За базар відповідаємо цифрами»</p>
+<!-- 6. Services -->
+<section id="services">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div class="eyebrow">Послуги</div>
+      <h2>Три рівні роботи з бізнесом</h2>
+      <p class="lead muted">Можна почати з аудиту, з одного каналу або одразу з готової системи. Кожен наступний рівень спирається на попередній.</p>
     </div>
-    <div class="report reveal">
-      <div class="report-h"><b>Звіт · 1-21 липня</b><span>Каркасні будинки · Meta Ads</span></div>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Кампанія</th><th>Шлях</th><th class="num">Витрати</th><th class="num">Звернення</th><th class="num">Ціна</th></tr></thead>
-          <tbody>
-            <tr class="best"><td>Квіз B2B + B2C</td><td>квіз</td><td class="num">$204,83</td><td class="num">136</td><td class="num">$1,51</td></tr>
-            <tr><td>Нові креативи</td><td>лід-форма</td><td class="num">$72,96</td><td class="num">19</td><td class="num">$3,84</td></tr>
-            <tr><td>Відео</td><td>лід-форма</td><td class="num">$4,54</td><td class="num">1</td><td class="num">$4,54</td></tr>
-            <tr class="total"><td>Разом</td><td></td><td class="num">$282,33</td><td class="num">156</td><td class="num">$1,81</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="report-f">Фрагмент реального звіту клієнта. Квіз дав 136 із 156 звернень за найнижчою ціною, тому бюджет пішов у нього.</p>
+    <div class="levels">
+      <article class="lvl reveal">
+        <div class="lvl-top"><span class="lvl-n">1</span><div><div class="lvl-k">Мислення</div><h3>Зрозуміти, де гроші</h3></div></div>
+        <ul class="svc">
+          <li><b>Стратегія</b><span>Аналіз ринку, конкурентів і бізнесу. План каналів і бюджету під вашу ціну заявки.</span></li>
+          <li><b>Аудит маркетингу</b><span>Розбираємо ваш маркетинг до дрібниць і показуємо, де губляться заявки. Виправляєте самі або разом з нами.</span></li>
+        </ul>
+        <p class="lvl-for">Для тих, хто хоче спершу розібратися, а потім вкладати</p>
+      </article>
+      <article class="lvl lvl-2 reveal">
+        <div class="lvl-top"><span class="lvl-n">2</span><div><div class="lvl-k">Інструменти</div><h3>Привести заявки</h3></div></div>
+        <ul class="svc">
+          <li><b>Продюсування</b><span>YouTube, Instagram, TikTok: сценарії, зйомка, монтаж і ведення акаунтів.</span></li>
+          <li><b>Трафік</b><span>Реклама в Meta, Google і LinkedIn з окремою ціною заявки по кожному каналу.</span></li>
+          <li><b>Видимість у ШІ</b><span>Щоб ChatGPT, Gemini і Perplexity радили саме вас.</span></li>
+          <li><b>Реклама в ChatGPT</b><span>Новий канал, де конкурентів поки мало.</span></li>
+          <li><b>Outreach</b><span>Холодні розсилки в LinkedIn та email для B2B.</span></li>
+        </ul>
+        <p class="lvl-for">Для тих, кому заявки потрібні вже зараз</p>
+      </article>
+      <article class="lvl lvl-3 reveal">
+        <div class="lvl-top"><span class="lvl-n">3</span><div><div class="lvl-k">Рішення</div><h3>Побудувати систему</h3></div></div>
+        <ul class="svc">
+          <li><b>Автоматизації</b><span>CRM, чат-боти і обробка заявок без ручної роботи.</span></li>
+          <li><b>Сайти і лендинги</b><span>Сторінки, які перетворюють трафік на звернення.</span></li>
+          <li><b>Розробка застосунків</b><span>Власний продукт для ваших клієнтів або команди.</span></li>
+        </ul>
+        <p class="lvl-for">Для тих, хто хоче, щоб маркетинг працював як система</p>
+      </article>
+    </div>
+    <div class="svc-cta reveal">
+      <p>Не знаєте, з чого почати? Почніть з аудиту: покажемо, де ви зараз втрачаєте заявки.</p>
+      <a class="btn btn-primary" href="#contact">Замовити аудит</a>
     </div>
   </div>
 </section>
