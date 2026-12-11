@@ -309,7 +309,13 @@ footer .brand img{width:26px;height:26px}
 .cl-big span{display:block;margin-top:8px;font-size:14.5px;color:var(--muted-l)}
 .cl-case .facts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .cl-pic{position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:var(--r-s);background:var(--ink-2)}
-.cl-pic>img{width:100%;height:100%;object-fit:cover}
+.cl-pic>img,.cl-pic>video{width:100%;height:100%;object-fit:cover;display:block}
+.cl-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cl-reels.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.cl-reels.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:66%}.cl-reels.n1{grid-template-columns:minmax(0,1fr);max-width:34%}
+.cl-reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--ink-2);display:block}
+.cl-link{align-self:flex-start;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.cl-link:hover{border-bottom-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.cl-reels video{animation:none}}
 .cl-pic .ins{position:absolute;right:10px;bottom:10px;width:42%;height:auto;max-height:86%;object-fit:contain;object-position:right bottom;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15)}
 .cl-case .inside{font-size:14.5px;color:var(--muted-l);line-height:1.5}
 .cl-case .inside b{color:#fff}
@@ -349,6 +355,132 @@ footer .brand img{width:26px;height:26px}
 .cl-more{margin-top:16px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cl-more:hover{color:var(--accent)}
 .cl-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* case v1: video first, copy below, funnel as one line */
+.cl-panel.v1{grid-template-columns:minmax(0,1fr)}
+.cl-panel.v1 .cl-map{display:none}
+.cl-panel.v1.show-map .cl-map{display:block}
+.cl-panel.v1 .cl-more{display:none}
+.cl-case.v1{gap:26px}
+.cm{display:flex;align-items:flex-start;gap:10px;width:100%;max-width:calc(var(--ar)*480px + var(--g))}
+.cm>*{flex:var(--a) 1 0;min-width:0;aspect-ratio:var(--a);border-radius:12px;overflow:hidden;background:var(--ink-2);position:relative}
+.cm video,.cm>.cl-pic>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.cx{display:grid;gap:22px}
+.cx>*{min-width:0}
+.cx-l,.cx-r{display:flex;flex-direction:column;gap:16px}
+.cc{display:grid;gap:14px}
+.cc dt{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.cc dd{font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.82)}
+.cc .res dd{color:#fff;font-weight:700}
+.cmix{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line-l)}
+.cmix-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-l)}
+.cmix-p{display:flex;flex-wrap:wrap;gap:6px}
+.cmix-p span{font-size:13.5px;font-weight:600;line-height:1.2;padding:7px 12px;border-radius:999px;background:var(--accent);color:#fff}
+.cmix-b{align-self:flex-start;padding:0;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted-l);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cmix-b:hover{color:#fff}
+.cmix-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:1000px){
+  .cl-case.v1{padding:32px}
+  .cl-case.k-top .cx,.cl-case.k-nomedia .cx{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+  .cl-case.k-side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+  .cl-case.k-side .cm{width:clamp(290px,calc(var(--ar)*440px + var(--g)),600px)}
+}
+@media(max-width:759px){
+  .cm{max-width:none;width:auto;margin:0 -28px;padding:0 28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .cm::-webkit-scrollbar{display:none}
+  .cm>*{flex:0 0 auto;height:300px;scroll-snap-align:center}
+}
+@media(max-width:480px){.cm{margin:0 -22px;padding:0 22px}}
+
+/* founder: quote + lecture */
+.vl{background:var(--paper)}
+.vl-grid{display:grid;gap:40px}
+.vl-grid>*{min-width:0}
+@media(min-width:1000px){.vl-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}}
+.vl-q blockquote{position:relative;font-size:clamp(18px,1.75vw,22px);line-height:1.55;font-weight:500;color:var(--text);padding-top:52px}
+.vl-q blockquote::before{content:"“";position:absolute;left:-4px;top:-8px;font-family:var(--head);font-weight:700;font-size:84px;line-height:1;color:var(--accent)}
+.vl-q figcaption{display:flex;align-items:center;gap:14px;margin-top:26px}
+.vl-q figcaption img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#eef0f4;box-shadow:0 0 0 2px var(--accent)}
+.vl-q figcaption span{display:flex;flex-direction:column;gap:2px}
+.vl-q figcaption b{font-family:var(--head);font-weight:600;font-size:16px}
+.vl-q figcaption i{font-style:normal;font-size:13.5px;color:var(--muted)}
+.vl-v{position:relative}
+.lec-arrow{display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;margin:0 28px 6px 0;color:var(--accent);pointer-events:none}
+.lec-arrow svg{width:30px;height:46px;flex:none}
+.lec-arrow .la-p{stroke-dasharray:120;stroke-dashoffset:120}
+.reveal.in .lec-arrow .la-p{animation:lecDraw 1.2s ease forwards .4s}
+.lec-arrow span{margin-top:4px;font-weight:700;font-size:14px;font-style:italic;white-space:nowrap}
+@keyframes lecDraw{to{stroke-dashoffset:0}}
+.lec-player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(12,13,16,.45)}
+.lec-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.lec-cover{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:#000;color:#fff;cursor:pointer;text-align:left;font-family:var(--body)}
+.lec-cover[hidden]{display:none}
+.lec-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.lec-cover:hover img{transform:scale(1.03)}
+.lec-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,13,16,.88) 0%,rgba(12,13,16,.35) 42%,rgba(12,13,16,0) 65%)}
+.lec-txt{position:absolute;left:24px;bottom:22px;right:170px;z-index:1;display:flex;flex-direction:column;gap:6px}
+.lec-k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lec-t{font-family:var(--head);font-weight:600;font-size:clamp(17px,2vw,24px);line-height:1.15}
+.lec-play{position:absolute;z-index:1;right:22px;bottom:22px;display:inline-flex;align-items:center;gap:8px;padding:12px 20px 12px 14px;border-radius:999px;background:var(--accent);font-weight:700;font-size:15px;transition:background .15s}
+.lec-cover:hover .lec-play{background:var(--accent-2)}
+.lec-play svg{width:20px;height:20px}
+.lec-tg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:16px}
+.lec-tg p{font-size:15.5px;font-weight:600;color:var(--muted)}
+.lec-tg a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--accent);text-decoration:none}
+.lec-tg a svg{width:17px;height:17px}
+.lec-tg a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.lec-txt{left:16px;bottom:14px;right:16px}.lec-play{bottom:auto;top:12px;right:12px;padding:9px 14px 9px 10px;font-size:14px}.lec-play svg{width:17px;height:17px}.lec-arrow{margin-right:16px}}
+@media(prefers-reduced-motion:reduce){.lec-arrow .la-p{animation:none;stroke-dashoffset:0}}
+
+/* header TG icon */
+.top-r{display:flex;align-items:center;gap:10px}
+.tg-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-l);color:#fff;background:rgba(255,255,255,.06);transition:background .15s,border-color .15s}
+.tg-ic:hover{background:var(--accent);border-color:var(--accent)}
+.tg-ic svg{width:19px;height:19px;margin-left:-2px}
+
+/* light team and pains */
+.team-light{background:var(--cream-2)}
+.team-light .lead.muted{color:var(--muted)}
+.pain-light{background:var(--cream-2)}
+
+/* client marquees */
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;align-items:center;width:max-content;list-style:none;animation:mq 46s linear infinite}
+.mq.rev .mq-track{animation-direction:reverse;animation-duration:58s}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-logos{margin:-24px 0 64px}
+.mq-logos li{flex:none;padding:0 32px}
+.mq-logos img{height:34px;width:auto;max-width:200px;object-fit:contain;filter:brightness(0) invert(1);opacity:.72}
+.mq-names{margin-top:64px;padding:18px 0;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.mq-names li{flex:none;display:flex;align-items:center;font-family:var(--head);font-weight:500;font-size:clamp(17px,2vw,22px);color:rgba(255,255,255,.62);white-space:nowrap}
+.mq-names li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 26px}
+@media(max-width:640px){.mq-logos{margin:-8px 0 44px}.mq-logos li{padding:0 22px}.mq-logos img{height:26px}.mq-names{margin-top:44px}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
+
+/* case tabs in two rows */
+.cl-tabs{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content}
+@media(min-width:760px){.cl-tabs{margin:40px -32px 0;padding:0 32px 6px}}
+@media(min-width:1000px){.cl-tabs{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));margin:40px 0 0;padding:0}.cl-tab b{overflow:hidden;text-overflow:ellipsis;max-width:100%}.cl-tab{min-width:0}}
+
+/* popup variants */
+.vp-v{display:contents}
+.vp-v:not(.is-on){display:none}
+.vp-ava-tg{position:relative;display:block}
+.vp-ava-tg img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.vp-ava-tg i{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 0 0 2px var(--ink-2)}
+.vp-ava-tg i svg{width:13px;height:13px;margin-left:1px}
+
+.brand{white-space:nowrap}
+@media(max-width:480px){.top-l{display:none}.top .btn{padding:10px 16px}.tg-ic{width:38px;height:38px}.top-r{gap:8px}}
+/* process: steps appear one by one, the line draws across */
+.tl.reveal{transform:none}
+.tl .tl-s{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.tl.in .tl-s{opacity:1;transform:none}
+.tl.in .tl-s:nth-child(2){transition-delay:.35s}.tl.in .tl-s:nth-child(3){transition-delay:.7s}.tl.in .tl-s:nth-child(4){transition-delay:1.05s}
+@media(min-width:960px){.tl .tl-bar{transform:scaleX(0);transform-origin:left center;transition:transform .6s ease}.tl.in .tl-bar{transform:none}
+.tl.in .tl-s:nth-child(2) .tl-bar{transition-delay:.35s}.tl.in .tl-s:nth-child(3) .tl-bar{transition-delay:.7s}.tl.in .tl-s:nth-child(4) .tl-bar{transition-delay:1.05s}}
+@media(prefers-reduced-motion:reduce){.tl .tl-s,.tl .tl-bar{opacity:1;transform:none;transition:none}}
 /* vlad popup */
 .vp{position:fixed;right:16px;bottom:16px;z-index:45;width:min(340px,calc(100vw - 32px));display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px;background:var(--ink-2);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:var(--r);box-shadow:0 24px 60px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
 .vp[hidden]{display:none}
@@ -364,19 +496,19 @@ footer .brand img{width:26px;height:26px}
 @media(max-width:560px){.vp{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px}.vp-ava{width:44px;height:44px}.vp-t{padding-right:0}.vp-t b{font-size:10.5px}.vp-t p{font-size:13px;line-height:1.3;margin-top:2px}.vp-btn{grid-column:auto;padding:10px 14px;font-size:14px}.vp-l{display:none}.vp-x{top:-12px;right:-6px;width:28px;height:28px;font-size:18px;background:var(--ink-3);border:1px solid rgba(255,255,255,.18);color:#fff}}
 @media(prefers-reduced-motion:reduce){.vp{transition:none}}
 </style>
-</head>
-<body>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#"><img src="img/logo.png" alt="" width="34" height="34">KZN Rise</a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#services">Послуги</a>
-      <a href="#process">Як працюємо</a>
+      <a href="#lecture">Лекція</a>
+      <a href="#team">Команда</a>
       <a href="#cases">Кейси</a>
+      <a href="#process">Як працюємо</a>
+      <a href="#services">Послуги</a>
       <a href="#faq">Питання</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+    <div class="top-r"><a class="tg-ic" href="https://t.me/+MBoaJe9aF6E5Zjky" target="_blank" rel="noopener" aria-label="Telegram-канал KZN RISE INSIDER"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a class="btn btn-primary" href="#contact"><span>Обговорити<span class="top-l">&nbsp;задачу</span></span></a></div>
   </div>
 </header>
 
@@ -401,8 +533,126 @@ footer .brand img{width:26px;height:26px}
   </div>
 </section>
 
+<!-- 1b. Founder: quote + lecture -->
+<section class="vl" id="lecture">
+  <div class="wrap vl-grid">
+    <figure class="vl-q reveal">
+      <blockquote>В українському маркетингу я надто часто бачив обіцянки, за якими нічого не стоїть. Клієнти втомилися від маркетингових шарлатанів. Тому я створив KZN Rise - маркетинг, який відповідає за результат: спочатку для сімейного бізнесу, потім для бізнесів друзів, а тепер - для вас.</blockquote>
+      <figcaption><img src="img/vlad-round.webp" alt="" width="56" height="56" loading="lazy"><span><b>Влад Кузніченко</b><i>Засновник KZN Rise</i></span></figcaption>
+    </figure>
+    <div class="vl-v reveal">
+      <div class="lec-arrow" aria-hidden="true">
+        <span>Знято в нашому офісі</span>
+        <svg viewBox="0 0 64 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="la-p" d="M18 92C46 74 50 42 34 8"/><path d="M22 18 33 6l11 13"/></svg>
+      </div>
+      <div class="lec-player">
+        <video id="lecVideo" preload="none" playsinline poster="media/lecture-cover.webp" data-src="media/lecture-1.mp4"></video>
+        <button class="lec-cover" type="button" id="lecPlay" aria-label="Дивитись лекцію Влада «Як ми працюємо»">
+          <img src="media/lecture-cover.webp" alt="" loading="lazy">
+          <span class="lec-txt"><span class="lec-k">Лекція Влада · 8 хв</span><span class="lec-t">Як ми працюємо - коротко від CEO</span></span>
+          <span class="lec-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Дивитись</span></span>
+        </button>
+      </div>
+      <div class="lec-tg">
+        <p>Щовівторка - нова лекція Влада в Telegram</p>
+        <a href="https://t.me/+TRGZHjl4Pq4xNjFi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Підписатися</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Team -->
+<section class="dark" id="team">
+  <div class="wrap">
+    <div class="team-head reveal">
+      <div class="eyebrow">Команда і продакшн</div>
+      <h2 style="max-width:22ch">Наша команда відповідає за&nbsp;найнижчу ціну заявки</h2>
+      <p class="lead muted">Кожен веде свою частину роботи, і всі разом відповідають за те, скільки коштує ваша заявка. Від вас потрібно до 8 годин на місяць.</p>
+    </div>
+    <div class="people reveal">
+      <article class="person">
+        <img src="img/team-c.webp" alt="Влад, засновник KZN Rise" width="800" height="1000" loading="lazy">
+        <div class="p-body">
+          <h3>Влад</h3>
+          <div class="p-role">Засновник, CEO</div>
+          <p>Підбирає зв’язку каналів під бізнес і відповідає за ціну заявки</p>
+          <ul class="p-tags"><li>Стратегія</li><li>Підбір каналів</li></ul>
+        </div>
+      </article>
+      <article class="person">
+        <img src="img/team-a.webp" alt="Діма, маркетолог KZN Rise" width="800" height="1000" loading="lazy">
+        <div class="p-body">
+          <h3>Діма</h3>
+          <div class="p-role">Маркетинг і реклама</div>
+          <p>Запускає рекламу і квізи, щотижня звітує по заявках</p>
+          <ul class="p-tags"><li>Таргет</li><li>Квізи</li><li>Аналітика</li></ul>
+        </div>
+      </article>
+      <article class="person">
+        <img src="img/team-b.webp" alt="Даша, контент-продюсер KZN Rise" width="800" height="1000" loading="lazy">
+        <div class="p-body">
+          <h3>Даша</h3>
+          <div class="p-role">Контент-продюсер</div>
+          <p>Пише сценарії, веде соцмережі і продюсує контент</p>
+          <ul class="p-tags"><li>Сценарії</li><li>SMM</li><li>Продюсування</li></ul>
+        </div>
+      </article>
+      <article class="person">
+        <img src="img/team-d.webp" alt="Іра, режисер і оператор KZN Rise" width="800" height="1000" loading="lazy">
+        <div class="p-body">
+          <h3>Іра</h3>
+          <div class="p-role">Режисер і оператор</div>
+          <p>Знімає, режисує і монтує відео</p>
+          <ul class="p-tags"><li>Зйомка</li><li>Режисура</li><li>Монтаж</li></ul>
+        </div>
+      </article>
+    </div>
+      </div>
+</section>
+
+<!-- 2. Cases: підбір зв'язки на реальних клієнтах -->
+<section id="cases">
+  <div class="wrap">
+    <div class="manifest-head reveal">
+      <div>
+        <div class="eyebrow">Наш підхід і кейси</div>
+        <h2>Як це працює у наших клієнтів</h2>
+      </div>
+      <p class="belief">Дев’ять реальних бізнесів, дев’ять різних зв’язок.</p>
+    </div>
+    <div class="cl-tabs" role="tablist" aria-label="Клієнти" id="clTabs"></div>
+    <div class="cl-panel">
+      <article class="cl-case" id="clCase" aria-live="polite"></article>
+      <div class="cl-map compact" id="clMap">
+        <div class="cl-map-h"><h3 id="clMapH">Зв’язка клієнта</h3><div class="cl-legend" id="clLegend"></div></div>
+        <div class="cl-groups" id="clGroups"></div>
+        <p class="cl-note" id="clNote"></p>
+        <button type="button" class="cl-more" id="clMore" aria-expanded="false">Показати всі інструменти</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Process -->
+<section class="dark" id="process">
+  <div class="mq mq-logos" role="region" aria-label="Наші клієнти"><ul class="mq-track"><li><img src="img/logos/skymedical.svg" alt="SkyMedical" loading="lazy"></li><li><img src="img/logos/tviydim.png" alt="Тут твій дім" loading="lazy"></li><li><img src="img/logos/ihcl.png" alt="IHCL" loading="lazy"></li><li><img src="img/logos/zeekr.svg" alt="Zeekr" loading="lazy"></li><li><img src="img/logos/heritage.png" alt="Heritage Group" loading="lazy"></li><li><img src="img/logos/gsv.png" alt="GSV Group" loading="lazy"></li><li><img src="img/logos/perviy-bank.svg" alt="Перший Банк Нерухомості" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/skymedical.svg" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/tviydim.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/ihcl.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/zeekr.svg" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/heritage.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/gsv.png" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/perviy-bank.svg" alt="" loading="lazy"></li></ul></div>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Як працюємо</div>
+      <h2>За 30 днів знаходимо вашу найдешевшу заявку</h2>
+    </div>
+    <div class="tl reveal">
+      <div class="tl-s"><span class="when">День 1</span><i class="tl-bar"></i><h3><span class="n">1</span>Розбір</h3><p>Дзвінок на 10 хвилин і бриф: що продаєте, який чек, хто клієнт, що вже працює.</p></div>
+      <div class="tl-s"><span class="when">День 2</span><i class="tl-bar"></i><h3><span class="n">2</span>Маркетинг-мікс</h3><p>Обираємо 3-5 інструментів і 2-3 входи: масова заявка, великий чек, прозора ціна.</p></div>
+      <div class="tl-s"><span class="when">Тижні 1-4</span><i class="tl-bar"></i><h3><span class="n">3</span>Тест</h3><p>Невеликий бюджет. У кожного каналу своя мітка, усі заявки в одній таблиці.</p></div>
+      <div class="tl-s"><span class="when">Далі щомісяця</span><i class="tl-bar go"></i><h3><span class="n">4</span>Масштаб</h3><p>Вимикаємо дороге. Додаємо бюджет туди, де заявка найдешевша.</p></div>
+    </div>
+  </div>
+  <div class="mq mq-names rev" aria-hidden="true"><ul class="mq-track"><li aria-hidden="true">Тут твій дім</li><li aria-hidden="true">SkyMedical</li><li aria-hidden="true">Арт-стоматологія</li><li aria-hidden="true">IHCL London</li><li aria-hidden="true">Maxus Plus</li><li aria-hidden="true">Present by Niko</li><li aria-hidden="true">Stetsiuk School</li><li aria-hidden="true">Юлія Науменко</li><li aria-hidden="true">Zeekr</li><li aria-hidden="true">Heritage Group</li><li aria-hidden="true">МАШО</li><li aria-hidden="true">Нескучні податки</li><li aria-hidden="true">GSV Group</li><li aria-hidden="true">Перший Банк Нерухомості</li><li aria-hidden="true">Тут твій дім</li><li aria-hidden="true">SkyMedical</li><li aria-hidden="true">Арт-стоматологія</li><li aria-hidden="true">IHCL London</li><li aria-hidden="true">Maxus Plus</li><li aria-hidden="true">Present by Niko</li><li aria-hidden="true">Stetsiuk School</li><li aria-hidden="true">Юлія Науменко</li><li aria-hidden="true">Zeekr</li><li aria-hidden="true">Heritage Group</li><li aria-hidden="true">МАШО</li><li aria-hidden="true">Нескучні податки</li><li aria-hidden="true">GSV Group</li><li aria-hidden="true">Перший Банк Нерухомості</li></ul></div>
+</section>
+
 <!-- 3. Pain -->
-<section class="dark">
+<section class="pain-light">
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">Де губляться гроші</div>
@@ -464,94 +714,6 @@ footer .brand img{width:26px;height:26px}
   </div>
 </section>
 
-<!-- 5. Process -->
-<section class="dark" id="process">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Як працюємо</div>
-      <h2>За 30 днів знаходимо вашу найдешевшу заявку</h2>
-    </div>
-    <div class="tl reveal">
-      <div class="tl-s"><span class="when">День 1</span><i class="tl-bar"></i><h3><span class="n">1</span>Розбір</h3><p>Дзвінок на 10 хвилин і бриф: що продаєте, який чек, хто клієнт, що вже працює.</p></div>
-      <div class="tl-s"><span class="when">День 2</span><i class="tl-bar"></i><h3><span class="n">2</span>Маркетинг-мікс</h3><p>Обираємо 3-5 інструментів і 2-3 входи: масова заявка, великий чек, прозора ціна.</p></div>
-      <div class="tl-s"><span class="when">Тижні 1-4</span><i class="tl-bar"></i><h3><span class="n">3</span>Тест</h3><p>Невеликий бюджет. У кожного каналу своя мітка, усі заявки в одній таблиці.</p></div>
-      <div class="tl-s"><span class="when">Далі щомісяця</span><i class="tl-bar go"></i><h3><span class="n">4</span>Масштаб</h3><p>Вимикаємо дороге. Додаємо бюджет туди, де заявка найдешевша.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 2. Cases: підбір зв'язки на реальних клієнтах -->
-<section id="cases">
-  <div class="wrap">
-    <div class="manifest-head reveal">
-      <div>
-        <div class="eyebrow">Наш підхід і кейси</div>
-        <h2>Як це працює у наших клієнтів</h2>
-      </div>
-      <p class="belief">Шість реальних бізнесів, шість різних зв’язок.</p>
-    </div>
-    <div class="cl-tabs" role="tablist" aria-label="Клієнти" id="clTabs"></div>
-    <div class="cl-panel">
-      <article class="cl-case" id="clCase" aria-live="polite"></article>
-      <div class="cl-map compact" id="clMap">
-        <div class="cl-map-h"><h3 id="clMapH">Зв’язка клієнта</h3><div class="cl-legend" id="clLegend"></div></div>
-        <div class="cl-groups" id="clGroups"></div>
-        <p class="cl-note" id="clNote"></p>
-        <button type="button" class="cl-more" id="clMore" aria-expanded="false">Показати всі інструменти</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. Team -->
-<section class="dark">
-  <div class="wrap">
-    <div class="team-head reveal">
-      <div class="eyebrow">Команда і продакшн</div>
-      <h2 style="max-width:22ch">Наша команда відповідає за&nbsp;найнижчу ціну заявки</h2>
-      <p class="lead muted">Кожен веде свою частину роботи, і всі разом відповідають за те, скільки коштує ваша заявка. Від вас потрібно до 8 годин на місяць.</p>
-    </div>
-    <div class="people reveal">
-      <article class="person">
-        <img src="img/team-c.webp" alt="Влад, засновник KZN Rise" width="800" height="1000" loading="lazy">
-        <div class="p-body">
-          <h3>Влад</h3>
-          <div class="p-role">Засновник, CEO</div>
-          <p>Підбирає зв’язку каналів під бізнес і відповідає за ціну заявки</p>
-          <ul class="p-tags"><li>Стратегія</li><li>Підбір каналів</li></ul>
-        </div>
-      </article>
-      <article class="person">
-        <img src="img/team-a.webp" alt="Діма, маркетолог KZN Rise" width="800" height="1000" loading="lazy">
-        <div class="p-body">
-          <h3>Діма</h3>
-          <div class="p-role">Маркетинг і реклама</div>
-          <p>Запускає рекламу і квізи, щотижня звітує по заявках</p>
-          <ul class="p-tags"><li>Таргет</li><li>Квізи</li><li>Аналітика</li></ul>
-        </div>
-      </article>
-      <article class="person">
-        <img src="img/team-b.webp" alt="Даша, SMM KZN Rise" width="800" height="1000" loading="lazy">
-        <div class="p-body">
-          <h3>Даша</h3>
-          <div class="p-role">SMM і контент</div>
-          <p>Веде соцмережі щодня: контент-план, публікації, сторіз</p>
-          <ul class="p-tags"><li>SMM</li><li>Контент-план</li></ul>
-        </div>
-      </article>
-      <article class="person">
-        <img src="img/team-d.webp" alt="Іра, контент-продюсер KZN Rise" width="800" height="1000" loading="lazy">
-        <div class="p-body">
-          <h3>Іра</h3>
-          <div class="p-role">Контент-продюсер</div>
-          <p>Пише сценарії, складає план зйомок і веде знімальний день</p>
-          <ul class="p-tags"><li>Сценарії</li><li>Зйомки</li><li>Reels</li></ul>
-        </div>
-      </article>
-    </div>
-      </div>
-</section>
-
 <!-- 9. FAQ -->
 <section id="faq" style="background:var(--cream-2)">
   <div class="wrap">
@@ -608,11 +770,18 @@ footer .brand img{width:26px;height:26px}
   </div>
 </footer>
 
-<aside class="vp" id="vp" aria-label="Пропозиція від Влада" hidden>
+<aside class="vp" id="vp" aria-label="Пропозиція від Влада" aria-live="polite" hidden>
   <button class="vp-x" type="button" id="vpX" aria-label="Закрити">×</button>
-  <img class="vp-ava" src="img/vlad-ava.webp" alt="Влад, засновник KZN Rise" width="56" height="56">
-  <div class="vp-t"><b>Влад · засновник KZN Rise</b><p>Підберу зв’язку з найдешевшою заявкою саме для вашого бізнесу.</p></div>
-  <a class="btn btn-primary vp-btn" href="#contact">Підібрати<span class="vp-l">&nbsp;рішення</span></a>
+  <div class="vp-v is-on" data-v="offer">
+    <img class="vp-ava" src="img/vlad-ava.webp" alt="Влад, засновник KZN Rise" width="56" height="56">
+    <div class="vp-t"><b>Влад · засновник KZN Rise</b><p>Підберу зв’язку з найдешевшою заявкою саме для вашого бізнесу.</p></div>
+    <a class="btn btn-primary vp-btn" href="#contact">Підібрати<span class="vp-l">&nbsp;рішення</span></a>
+  </div>
+  <div class="vp-v" data-v="lecture">
+    <span class="vp-ava vp-ava-tg"><img src="img/vlad-ava.webp" alt="" width="56" height="56"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></i></span>
+    <div class="vp-t"><b>Telegram · KZN RISE INSIDER</b><p>Вийшла нова лекція Влада.</p></div>
+    <a class="btn btn-primary vp-btn" href="https://t.me/+MBoaJe9aF6E5Zjky" target="_blank" rel="noopener">Дивитись<span class="vp-l">&nbsp;в Telegram</span></a>
+  </div>
 </aside>
 
 <script>
@@ -630,26 +799,35 @@ footer .brand img{width:26px;height:26px}
   ];
   var yInside='Зв’язка в одному каналі. <b>Стратегію, сценарії, зйомку, монтаж і обкладинки</b> робить наша команда.';
   var clients=[
-    {type:'Реклама',tab:'Каркасні будинки',niche:'Каркасні будинки · південь України',title:'Ціна звернення впала на 58% за місяць',big:'−58%',bigl:'ціна одного звернення: було $4,28, стало $1,81',
+    {type:'Реклама',tab:'Каркасні будинки',copy:['Побудувати онлайн-присутність з нуля і налагодити залучення та облік заявок.','Сайт, Instagram і TikTok, серія відео про будівництво, реклама з квізами і CRM.','Ціна звернення впала з $4,28 до $1,81 за місяць. Instagram набрав 1 420 підписників за 5 місяців.'],niche:'Каркасні будинки · південь України',title:'Ціна звернення впала на 58% за місяць',big:'−58%',bigl:'ціна одного звернення: було $4,28, стало $1,81',
      bars:[['Червень','$4,28',100,0],['Липень','$1,81',42,1]],facts:[['81 → 156','звернень за 21 день'],['−19%','рекламного бюджету']],
-     src:'1-21 липня 2026 проти 1-21 червня. Дані Meta Ads.',mix:['meta','quiz','crm'],
+     src:'1-21 липня 2026 проти 1-21 червня. Дані Meta Ads.',vids:['tvidim-2_zodiac','tvidim-1','tvidim-3','tvidim-4'],link:['https://www.instagram.com/tut.tviy.dim','Instagram «Тут твій дім»'],mix:['short','ig','meta','quiz','crm'],
      note:'Окремі квізи для B2B і B2C, відеокреативи в рекламі і <b>кожне звернення в CRM.</b>'},
-    {type:'Реклама',tab:'Медцентр, Полтава',niche:'Медичний центр · Полтава',title:'Кожна п’ята переписка стала записом на прийом',big:'$19,97',bigl:'ціна підтвердженого запису',
-     bars:[['Переписки','49',100,0],['Записи','10',24,1]],facts:[['20%','переписок дійшли до запису'],['10','записів підтвердила клініка']],
-     src:'Серпень 2026. Записи підтверджені клінікою.',mix:['google','meta','quiz','crm'],
-     note:'Google ловить тих, хто вже шукає лікаря, квізи в Meta дають обсяг, <b>кожен запис в обліку.</b>'},
-    {type:'YouTube',tab:'Стоматологія',niche:'Стоматологія · центр імплантації',title:'Дорогі послуги через експертний канал лікаря',big:'5,1 млн',bigl:'переглядів за 6 місяців',
+    {type:'YouTube',tab:'Стоматологія',copy:['Зробити YouTube каналом довіри до лікаря і клініки, просто пояснювати складні процедури.','Теми, сценарії, зйомка, монтаж і оформлення довгих випусків та Shorts про імплантацію і протезування.','10 580 підписників за 14 місяців і 5,1 млн переглядів за 6 місяців.'],niche:'Стоматологія · центр імплантації',title:'Дорогі послуги через експертний канал лікаря',big:'5,1 млн',bigl:'переглядів за 6 місяців',
      img:['case-dent.webp','Лікар-імплантолог під час операції'],ins:['case-dent-stats.webp','Аналітика YouTube-каналу стоматології'],facts:[['0 → 10 580','підписників за 14 місяців']],
-     inside:yInside,mix:['yt'],note:'Пацієнт бачить лікаря на відео ще до візиту. <b>Довіра, за яку не треба платити.</b>'},
-    {type:'YouTube',tab:'Коледж IHCL',niche:'Освіта · коледж у Лондоні IHCL',title:'Студенти на магістерські програми через YouTube',big:'2,95 млн',bigl:'переглядів за 1 місяць',
+     inside:yInside,hvid:'dent-h1',vids:['dent-s1','dent-s2','dent-s3'],link:['https://www.youtube.com/@stupnitskii.viktor','YouTube-канал лікаря'],mix:['yt'],note:'Пацієнт бачить лікаря на відео ще до візиту. <b>Довіра, за яку не треба платити.</b>'},
+    {type:'B2B',tab:'Maxus Plus',copy:['Представити українського виробника інвентарю для прибирання європейським закупівельникам і налагодити прямий контакт.','Зняли одеське виробництво й контроль якості, підготували Reels і B2B-контент, запустили рекламу в LinkedIn та аутрич.','11 європейських компаній увійшли в роботу, з двома йдуть активні переговори.'],niche:'Виробник інвентарю для прибирання · Європа',title:'Прямий контакт з європейськими закупівельниками',big:'11',bigl:'європейських компаній увійшли в роботу завдяки аутричу',
+     facts:[['2','компанії в активних переговорах']],vids:['maxus-1','maxus-2','maxus-3','maxus-4'],link:['https://www.instagram.com/maxusplus','Instagram Maxus Plus'],
+     inside:'Зняли виробництво в Одесі і контроль якості, підготували Reels і B2B-контент для LinkedIn, <b>запустили рекламу в LinkedIn і аутрич.</b>',mix:['short','li','site'],note:'Закупівельник бачить виробництво на відео ще до першого листа. <b>Аутрич відкриває розмову, контент додає довіри.</b>'},
+    {type:'YouTube',tab:'Коледж IHCL',copy:['Посилити впізнаваність коледжу серед англомовної аудиторії і знайомити студентів з магістерськими програмами.','Стратегія каналу, сценарії довгих відео та Shorts про психологію й технології.','5 300 підписників за 5 місяців і 2,95 млн переглядів за один місяць.'],niche:'Освіта · коледж у Лондоні IHCL',title:'Студенти на магістерські програми через YouTube',big:'2,95 млн',bigl:'переглядів за 1 місяць',
      img:['case-ihcl.webp','Ведучий на тлі Лондона'],ins:['case-ihcl-stats.webp','Аналітика YouTube-каналу коледжу'],facts:[['0 → 5 300','підписників за 5 місяців']],
-     inside:yInside,mix:['yt'],note:'Абітурієнт знайомиться з коледжем через відео. <b>Рішення про вступ він ухвалює ще до заявки.</b>'},
-    {type:'YouTube',tab:'Школа німецької',niche:'Освіта · школа німецької Ольги Стецюк',title:'Експертність викладача стала контентом, що приводить учнів',big:'187 000',bigl:'переглядів за 2 місяці',
+     inside:yInside,hvid:'ihcl-h1',vids:['ihcl-s1','ihcl-s2'],link:['https://www.youtube.com/@IHCL_education','YouTube-канал IHCL'],mix:['yt'],note:'Абітурієнт знайомиться з коледжем через відео. <b>Рішення про вступ він ухвалює ще до заявки.</b>'},
+    {type:'Контент',tab:'Юлія Науменко',copy:['Посилити позиціонування Юлії як експертки з нутриціології і налагодити регулярний випуск відео.','Короткі відео для Instagram, зйомка і монтаж навчальних лекцій.','Понад 500 000 переглядів за темпу понад 30 відео на місяць.'],niche:'Юлія Науменко · нутриціологія',title:'Регулярні відео, які пояснюють складне простими словами',big:'500 000+',bigl:'переглядів відеоконтенту',
+     facts:[['30+','відео на місяць']],vids:['naum-1','naum-2','naum-3'],link:['https://www.instagram.com/ulichka_naumenko','Instagram Юлії Науменко'],
+     inside:'Короткі відео для Instagram, зйомка і монтаж навчальних лекцій.',mix:['short','ig'],note:'Експертка в стрічці кілька разів на тиждень. <b>Аудиторія звикає і повертається.</b>'},
+    {type:'YouTube',tab:'Школа німецької',copy:['Познайомити майбутніх учнів з методикою Ольги Стецюк ще до першого уроку.','Сценарії довгих відео та Shorts про мовний щоденник, розмовну практику й інші прикладні теми.','Понад 7 000 переглядів першого відео і 187 000 переглядів за два місяці.'],niche:'Освіта · школа німецької Ольги Стецюк',title:'Експертність викладача стала контентом, що приводить учнів',big:'187 000',bigl:'переглядів за 2 місяці',
      img:['case-de.webp','Викладачка німецької мови в кадрі'],ins:['case-de-stats.webp','Аналітика YouTube-каналу школи'],facts:[['7 000+','переглядів з першого відео']],
-     inside:yInside,mix:['yt'],note:'Учень приходить до викладача, якого вже бачив на відео. <b>Канал працює як перший урок.</b>'},
-    {type:'YouTube',tab:'Годинники',niche:'Особистий бренд · люксові годинники',title:'Новий канал з оглядами, історіями брендів і порівняннями',big:'51 000',bigl:'переглядів на новому каналі',
+     inside:yInside,vids:['de-s1','de-s2'],link:['https://www.youtube.com/@olia_stetsiuk','YouTube-канал школи'],mix:['yt'],note:'Учень приходить до викладача, якого вже бачив на відео. <b>Канал працює як перший урок.</b>'},
+    {type:'YouTube',tab:'Годинники',copy:['Розвинути канал, який формує довіру до автора як експерта з преміальних годинників.','Огляди, порівняння моделей, історії брендів і поради з вибору годинника.','51 000 переглядів і понад 1 400 годин перегляду на новому каналі.'],niche:'Особистий бренд · люксові годинники',title:'Новий канал з оглядами, історіями брендів і порівняннями',big:'51 000',bigl:'переглядів на новому каналі',
      img:['case-watch.webp','Автор каналу про годинники'],ins:['case-watch-stats.webp','Аналітика YouTube-каналу про годинники'],facts:[['1 400+','годин перегляду']],
-     inside:yInside,mix:['yt'],note:'Довгі огляди тримають увагу. <b>Глядач дивиться годинами і запам’ятовує автора.</b>'}
+     inside:yInside,hvid:'watch-h1',vids:['watch-s1','watch-s2'],link:['https://www.youtube.com/@ItsTimeVlad','YouTube-канал про годинники'],mix:['yt'],note:'Довгі огляди тримають увагу. <b>Глядач дивиться годинами і запам’ятовує автора.</b>'},
+    {type:'Контент і ШІ',tab:'Present by Niko',copy:['Спростити вибір і замовлення дитячих подарунків онлайн і скоротити ручну роботу команди.','Сайт, сімейні Reels і розпаковки, реклама з переходом у Direct, ШІ-відповіді на повідомлення.','645 діалогів у Direct по ₴35,48 за діалог з 21 листопада до 6 грудня 2026 року.'],niche:'Дитячі подарунки · Instagram',title:'Сайт, сімейні Reels і ШІ-відповіді в Direct',big:'645',bigl:'діалогів у Direct з реклами',
+     facts:[['₴35,48','середня ціна діалогу']],vids:['niko-1'],link:['https://www.instagram.com/present_by_niko','Instagram Present by Niko'],
+     src:'21 листопада - 6 грудня 2026.',inside:'Створили сайт, Reels і розпаковки, запустили рекламу з переходом у Direct і <b>ШІ-автоматизацію відповідей.</b>',mix:['short','ig','meta','site','bot'],note:'Реклама веде в Direct, <b>ШІ відповідає на повідомлення одразу.</b>'},
+    {type:'Реклама',tab:'Медцентр, Полтава',copy:['Залучати заявки на консультації за пріоритетними послугами і порівняти ціну звернення з різних форматів.','8 статичних і 4 відеокреативи, облік звернень, тест шляхів до заявки: Direct, квізи, лід-форми.','Кожна п’ята переписка стала записом: 10 підтверджених записів по $19,97.'],niche:'Медичний центр · Полтава',title:'Кожна п’ята переписка стала записом на прийом',big:'$19,97',bigl:'ціна підтвердженого запису',
+     bars:[['Переписки','49',100,0],['Записи','10',24,1]],facts:[['20%','переписок дійшли до запису'],['10','записів підтвердила клініка']],
+     src:'Серпень 2026. Записи підтверджені клінікою.',link:['https://www.instagram.com/skymedikal.ua','Instagram медцентру'],mix:['google','meta','quiz','crm'],
+     note:'Google ловить тих, хто вже шукає лікаря, квізи в Meta дають обсяг, <b>кожен запис в обліку.</b>'}
   ];
   var niches=[
     ['Медицина',['yt','short','google','meta','quiz','ai1','ai2','crm','rt'],'Пацієнт довіряє лікарю з відео. <b>Гарячий попит беремо з Google, обсяг з квізів у Meta.</b>'],
@@ -678,7 +856,7 @@ footer .brand img{width:26px;height:26px}
     legend.textContent=ids.length+' з '+tools.length+' інструментів';
     layout();
   }
-  var mapEl=document.getElementById('clMap'),moreEl=document.getElementById('clMore');
+  var mapEl=document.getElementById('clMap'),moreEl=document.getElementById('clMore'),panel=mapEl.parentNode;
   function layout(){
     var k=0,compact=mapEl.classList.contains('compact');
     [].forEach.call(gWrap.children,function(g){
@@ -692,29 +870,49 @@ footer .brand img{width:26px;height:26px}
     moreEl.setAttribute('aria-expanded',open?'true':'false');
     moreEl.textContent=open?'Показати тільки зв’язку':'Показати всі інструменти';
   });
+  function lv(v,lbl){return '<video class="lv" muted loop playsinline preload="none" poster="media/'+v+'.jpg" data-src="media/'+v+'.mp4"'+(lbl?' aria-label="'+lbl+'"':'')+'></video>'}
   function caseHTML(c){
-    var h='<span class="niche-l">'+c.niche+'</span><h3>'+c.title+'</h3>';
+    var m='',ar=0,n=0;
+    if(c.img){
+      m+='<div class="cl-pic" style="--a:1.778">'+(c.hvid?lv(c.hvid,c.img[1]):'<img src="img/'+c.img[0]+'" alt="'+c.img[1]+'">')+'<img class="ins" src="img/'+c.ins[0]+'" alt="'+c.ins[1]+'"></div>';ar+=1.778;n++;
+    }
+    (c.vids||[]).forEach(function(v){m+='<div class="cm-v" style="--a:.5625">'+lv(v)+'</div>';ar+=.5625;n++});
+    var kind=!n?'nomedia':ar<2?'side':'top';
+    var h=n?'<div class="cm" style="--ar:'+ar.toFixed(3)+';--g:'+((n-1)*10)+'px">'+m+'</div>':'';
+    h+='<div class="cx"><div class="cx-l"><span class="niche-l">'+c.niche+'</span><h3>'+c.title+'</h3>';
     h+='<div class="cl-big"><b>'+c.big+'</b><span>'+c.bigl+'</span></div>';
     if(c.bars){
       h+='<div class="bars">'+c.bars.map(function(b){return '<div class="bar-row"><span class="lbl">'+b[0]+'</span><div class="bar'+(b[3]?' hot':'')+'" style="width:'+b[2]+'%">'+b[1]+'</div></div>'}).join('')+'</div>';
     }
-    if(c.img){
-      h+='<div class="cl-pic"><img src="img/'+c.img[0]+'" alt="'+c.img[1]+'"><img class="ins" src="img/'+c.ins[0]+'" alt="'+c.ins[1]+'"></div>';
-    }
     h+='<div class="facts">'+c.facts.map(function(f){return '<div class="fact"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>'}).join('')+'</div>';
-    if(c.inside)h+='<p class="inside">'+c.inside+'</p>';
+    h+='</div><div class="cx-r">';
+    if(c.copy)h+='<dl class="cc"><div><dt>Завдання</dt><dd>'+c.copy[0]+'</dd></div><div><dt>Що зробили</dt><dd>'+c.copy[1]+'</dd></div><div class="res"><dt>Результат</dt><dd>'+c.copy[2]+'</dd></div></dl>';
+    h+='<div class="cmix"><span class="cmix-k">Зв’язка · '+c.mix.length+' з '+tools.length+' інструментів</span><div class="cmix-p">'+
+      tools.filter(function(t){return c.mix.indexOf(t[0])>-1}).map(function(t){return '<span>'+t[2]+'</span>'}).join('')+
+      '</div><button type="button" class="cmix-b" id="cmixB" aria-expanded="false">Показати всі інструменти</button></div>';
     if(c.src)h+='<p class="src">'+c.src+'</p>';
-    return h;
+    if(c.link)h+='<a class="cl-link" href="'+c.link[0]+'" target="_blank" rel="noopener">'+c.link[1]+' ↗</a>';
+    h+='</div></div>';
+    return [h,kind];
   }
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lvIO='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(rm)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.25}):null;
+  function watchLoops(root){[].forEach.call(root.querySelectorAll('video.lv'),function(v){if(lvIO)lvIO.observe(v);else{v.src=v.dataset.src;v.autoplay=true}})}
   function select(i){
     [].forEach.call(tabsEl.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
     if(i<clients.length){
       var c=clients[i];
-      caseEl.innerHTML=caseHTML(c);
+      var r=caseHTML(c);caseEl.className='cl-case v1 k-'+r[1];caseEl.innerHTML=r[0];watchLoops(caseEl);
+      panel.classList.add('v1');panel.classList.remove('show-map');mapEl.classList.remove('compact');
+      var mb=document.getElementById('cmixB');
+      mb.addEventListener('click',function(){var o=panel.classList.toggle('show-map');mb.setAttribute('aria-expanded',o?'true':'false');mb.textContent=o?'Сховати інструменти':'Показати всі інструменти';layout()});
       mapH.textContent='Зв’язка клієнта';
       legend.innerHTML='<span>працює у клієнта</span>';
       setMix(c.mix,'on');noteEl.innerHTML=c.note;
     }else{
+      caseEl.className='cl-case';panel.classList.remove('v1','show-map');mapEl.classList.add('compact');
+      moreEl.setAttribute('aria-expanded','false');moreEl.textContent='Показати всі інструменти';
       caseEl.innerHTML='<span class="niche-l">Ваш бізнес</span><h3>Яку зв’язку ми зібрали б вам</h3>'+
         '<div class="cl-niches" role="group" aria-label="Ніша">'+niches.map(function(n,k){return '<button type="button" class="cl-niche" data-k="'+k+'" aria-pressed="false">'+n[0]+'</button>'}).join('')+'</div>'+
         '<a class="btn btn-primary" href="#contact">Підібрати мою зв’язку</a>'+
@@ -761,17 +959,31 @@ footer .brand img{width:26px;height:26px}
 </script>
 <script>
 (function(){
+  var b=document.getElementById('lecPlay'),v=document.getElementById('lecVideo');if(!b||!v)return;
+  b.addEventListener('click',function(){
+    if(!v.src)v.src=v.dataset.src;
+    v.controls=true;b.hidden=true;
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
+})();
+</script>
+<script>
+(function(){
   var vp=document.getElementById('vp'),ct=document.getElementById('contact');if(!vp)return;
-  var closed=false,atForm=false,PAUSE=120000,timer=null;
+  var closed=false,atForm=false,PAUSE=120000,SWAP=30000,timer=null;
+  var vs=vp.querySelectorAll('.vp-v'),cur=0;
+  function setV(i){cur=i%vs.length;[].forEach.call(vs,function(v,k){v.classList.toggle('is-on',k===cur)});vp.setAttribute('aria-label',cur?'Нова лекція Влада':'Пропозиція від Влада')}
+  function next(){if(vp.classList.contains('show')){vp.classList.remove('show');setTimeout(function(){setV(cur+1);upd()},320)}else setV(cur+1)}
+  setInterval(function(){if(!document.hidden)next()},SWAP);
   function reopenIn(ms){clearTimeout(timer);timer=setTimeout(function(){closed=false;try{sessionStorage.removeItem('vpClosedAt')}catch(e){}upd()},Math.max(0,ms))}
   try{var t=+sessionStorage.getItem('vpClosedAt')||0;if(t&&Date.now()-t<PAUSE){closed=true;reopenIn(PAUSE-(Date.now()-t))}}catch(e){}
   vp.hidden=false;
   function upd(){vp.classList.toggle('show',!closed&&!atForm&&window.scrollY>500)}
   window.addEventListener('scroll',upd,{passive:true});
   if(ct&&'IntersectionObserver' in window){new IntersectionObserver(function(es){atForm=es[0].isIntersecting;upd()},{threshold:.15}).observe(ct)}
-  document.getElementById('vpX').addEventListener('click',function(){closed=true;upd();try{sessionStorage.setItem('vpClosedAt',String(Date.now()))}catch(e){}reopenIn(PAUSE)});
+  document.getElementById('vpX').addEventListener('click',function(){closed=true;upd();setTimeout(function(){setV(cur+1)},320);try{sessionStorage.setItem('vpClosedAt',String(Date.now()))}catch(e){}reopenIn(PAUSE)});
   upd();
 })();
 </script>
-</body>
-</html>
+
+</body></html>
