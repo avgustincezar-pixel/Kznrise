@@ -420,12 +420,10 @@ footer .brand img{width:26px;height:26px}
 .act-n small{display:block;margin-top:6px;font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted)}
 .act-l{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
 .act-l:hover{text-decoration:underline}
-.act.feat{background:var(--ink);border-color:var(--ink);color:#fff}
-.act.feat .act-b2{justify-content:flex-end;padding:28px;gap:12px}
-.act.feat h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
-.act.feat p{color:rgba(255,255,255,.78);font-size:15.5px}
-.act.feat .act-n{font-size:clamp(40px,5vw,58px);order:-1;margin-bottom:auto}
-.act.feat .act-n small{color:var(--muted-l);font-size:14px}
+.act.multi{width:min(88vw,760px)}
+.act-m.row{display:flex;gap:4px}
+.act-m.row video{position:static;flex:1 1 0;min-width:0;height:100%}
+@media(max-width:759px){.act-m.row video:nth-of-type(n+3){display:none}}
 .act-more{margin-top:18px;font-size:14px;color:var(--muted)}
 
 /* founder: quote + lecture */
@@ -1004,7 +1002,7 @@ footer .brand img{width:26px;height:26px}
 
   // activities feed: add new items to the top of this list
   var acts=[
-    {wide:1,feat:1,tag:'Дія.Бізнес · Одеса',num:'4 відео',numl:'про людей, які змінюють свої міста',title:'Серія відео з центром Дія.Бізнес',text:'Чотири відео про людей, які розвивають український бізнес: команда центру, Олена Іванова (корекційний центр «Казка»), Юрій Степанець (ГО «Пішло-поїхало») і Олександр Поденний («Новатек-Електро»).'},
+    {vs:['dia-1','dia-2','dia-3','dia-4'],tag:'Дія.Бізнес · Одеса',title:'Серія відео з центром Дія.Бізнес',text:'Чотири відео про людей, які розвивають український бізнес: команда центру, Олена Іванова (корекційний центр «Казка»), Юрій Степанець (ГО «Пішло-поїхало») і Олександр Поденний («Новатек-Електро»). Хотіли показати, як підприємці й громадські ініціативи змінюють свої міста: відкривають більше можливостей для людей, діляться досвідом і знаходять рішення для щоденних викликів.'},
     {v:'ach-heritage',tag:'Heritage Group',title:'ЖК Heritage і оперна співачка',text:'Рілс з Лолітою Мощенко, артисткою Одеського театру опери та балету: культура Одеси в голосі й архітектурі ЖК.',num:'173 тис.',numl:'переглядів, колаборація з акаунтом співачки',link:['https://www.instagram.com/reels/DdqlnnZq7aA/','Дивитися рілс']},
     {v:'ach-taxes',tag:'Податки · Instagram',title:'Рілси для акаунта про податки',text:'Знімаємо рілси для блогу про податки та фінансові схеми.',num:'264 тис.',numl:'переглядів найкращого рілсу',link:['https://www.instagram.com/reel/DeMX5X_IMZX/','Дивитися рілс']},
     {v:'ach-zeekr',tag:'Zeekr · BKA Odessa',title:'Презентація Zeekr 8X у салоні',text:'Зняли 2 рілси на заході: один з рекламою, другий органічно.',num:'11 тис.',numl:'переглядів першого рілсу',link:['https://www.instagram.com/reels/DcQdp5zoTDE/','Дивитися рілс']},
@@ -1018,10 +1016,11 @@ footer .brand img{width:26px;height:26px}
   var actRow=document.getElementById('actRow');
   if(actRow){
     actRow.innerHTML=acts.map(function(a){
-      var m=a.v?'<div class="act-m">'+lv(a.v,a.title)+'<span class="act-t">'+a.tag+'</span></div>':'<div class="act-m none"></div>';
+      var vs=a.vs||(a.v?[a.v]:[]);
+      var m=vs.length?'<div class="act-m'+(a.vs?' row':'')+'">'+vs.map(function(v){return lv(v,a.title)}).join('')+'<span class="act-t">'+a.tag+'</span></div>':'<div class="act-m none"></div>';
       var n=a.num?'<div class="act-n">'+a.num+'<small>'+a.numl+'</small></div>':'';
       var l=a.link?'<a class="act-l" href="'+a.link[0]+'" target="_blank" rel="noopener">'+a.link[1]+' ↗</a>':'';
-      return '<article class="act'+(a.wide?' wide':'')+(a.feat?' feat':'')+'" role="listitem">'+m+'<div class="act-b2">'+(a.v?'':'<span class="niche-l" style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+a.tag+'</span>')+'<h3>'+a.title+'</h3><p>'+a.text+'</p>'+n+l+'</div></article>';
+      return '<article class="act'+(a.wide?' wide':'')+(a.vs?' multi':'')+'" role="listitem">'+m+'<div class="act-b2">'+(vs.length?'':'<span class="niche-l" style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+a.tag+'</span>')+'<h3>'+a.title+'</h3><p>'+a.text+'</p>'+n+l+'</div></article>';
     }).join('');
     watchLoops(actRow);
     var step=function(d){actRow.scrollBy({left:d*(actRow.querySelector('.act:not(.wide)')||actRow.firstChild).offsetWidth*1.05,behavior:'smooth'})};
