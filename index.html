@@ -187,8 +187,26 @@ h3{font-size:20px;line-height:1.2}
 .tq-more{color:#fff;font-weight:700;font-size:15px;text-underline-offset:4px}
 .tq-more:hover{color:var(--accent)}
 @media(max-width:899px){.tq-b.is-on .tq-ar{transform:rotate(90deg)}}
-@media(min-width:900px){.tq{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 20px}.tq-b{grid-column:1}.tq-a{grid-column:2;grid-row:1/span 6;padding:40px 44px}
-.tq-b:nth-of-type(1){grid-row:1}.tq-b:nth-of-type(2){grid-row:2}.tq-b:nth-of-type(3){grid-row:3}.tq-b:nth-of-type(4){grid-row:4}.tq-b:nth-of-type(5){grid-row:5}.tq-b:nth-of-type(6){grid-row:6}}
+@media(min-width:900px){.tq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:10px 20px}.tq-b{grid-column:1}.tq-a{grid-column:2;grid-row:1/span 5;padding:36px 40px}
+.tq-b:nth-of-type(1){grid-row:1}.tq-b:nth-of-type(2){grid-row:2}.tq-b:nth-of-type(3){grid-row:3}.tq-b:nth-of-type(4){grid-row:4}.tq-b:nth-of-type(5){grid-row:5}}
+.tq[hidden]{display:none}
+.tqt{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:28px;padding:5px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.tqt+.tq{margin-top:18px}
+.tqt-b{font:inherit;font-family:var(--head);font-weight:600;font-size:15px;padding:10px 20px;border-radius:999px;border:0;background:none;color:var(--text);cursor:pointer;transition:background .2s,color .2s}
+.tqt-b:hover{color:var(--accent)}
+.tqt-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tqt-b[aria-selected=true]{background:var(--ink);color:#fff}
+@media(max-width:599px){.tqt{display:flex;flex-wrap:nowrap;width:100%;border-radius:16px}.tqt-b{flex:1 1 0;min-width:0;padding:10px 8px;font-size:13px;line-height:1.2;border-radius:12px}}
+.tq-t{display:flex;flex-direction:column;gap:3px}
+.tq-t b{font-weight:600}
+.tq-t i{font-family:var(--body,inherit);font-style:normal;font-weight:400;font-size:14px;line-height:1.35;color:var(--muted);transition:color .2s}
+.tq-b.is-on .tq-t i{color:var(--muted-l)}
+.tq-v{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ink-2);position:relative}
+.tq-v:empty{display:none}
+.tq-v video{width:100%;height:100%;object-fit:cover;display:block}
+.tq-v-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(255,255,255,.28);border-radius:12px;color:var(--muted-l);font-size:14px;text-align:center;padding:16px}
+.tq-v-ph b{font-family:var(--head);font-weight:600;font-size:16px;color:#fff}
+.tq-v-ph svg{width:44px;height:44px;color:var(--accent)}
 .quote{font-family:var(--head);font-weight:500;font-size:18px;margin-top:28px}
 
 /* team */
@@ -394,6 +412,7 @@ footer .brand img{width:26px;height:26px}
   .cl-case.k-side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
   .cl-case.k-side .cm{width:clamp(290px,calc(var(--ar)*440px + var(--g)),600px)}
 }
+@media(min-width:760px){.cm-g{flex-wrap:wrap}.cm-g>*{flex:0 0 calc((100% - var(--g))/var(--n))}}
 @media(max-width:759px){
   .cm{max-width:none;width:auto;margin:0 -28px;padding:0 28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .cm::-webkit-scrollbar{display:none}
@@ -761,41 +780,81 @@ footer .brand img{width:26px;height:26px}
       <div class="eyebrow">Послуги</div>
       <h2>Оберіть свою задачу</h2>
     </div>
-    <div class="tq reveal" id="tq">
-      <button class="tq-b is-on" type="button" id="tqb1" aria-controls="tqa1" aria-expanded="true"><span class="tq-n">1</span><span class="tq-t">«Не розумію, що з маркетингу зараз працює»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+    <div class="tqt reveal" role="tablist" aria-label="Напрям">
+      <button class="tqt-b" type="button" role="tab" id="tqt-mk" aria-controls="tq-mk" aria-selected="true">Маркетинг</button>
+      <button class="tqt-b" type="button" role="tab" id="tqt-dev" aria-controls="tq-dev" aria-selected="false">Розробка та автоматизація</button>
+    </div>
+    <div class="tq reveal" id="tq-mk" role="tabpanel" aria-labelledby="tqt-mk">
+      <button class="tq-b is-on" type="button" id="tqb1" aria-controls="tqa1" aria-expanded="true"><span class="tq-n">1</span><span class="tq-t"><b>Аудит маркетингу і стратегія</b><i>«Не розумію, що з маркетингу зараз працює»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa1" role="region" aria-labelledby="tqb1">
         <div class="tq-lvl">Рівень 1 · Мислення</div>
         <ul class="tq-s"><li><b>Аудит маркетингу</b><span>Розбираємо ваш маркетинг до дрібниць і показуємо, де губляться заявки.</span></li><li><b>Стратегія</b><span>План каналів і бюджету під вашу ціну заявки.</span></li></ul>
+        <div class="tq-v" data-svc="audit" data-name="Аудит маркетингу і стратегія"></div>
         <a class="btn btn-primary" href="#contact">Замовити аудит</a>
       </div>
-      <button class="tq-b" type="button" id="tqb2" aria-controls="tqa2" aria-expanded="false"><span class="tq-n">2</span><span class="tq-t">«Потрібні заявки вже зараз»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <button class="tq-b" type="button" id="tqb2" aria-controls="tqa2" aria-expanded="false"><span class="tq-n">2</span><span class="tq-t"><b>Трафік</b><i>«Потрібні заявки вже зараз»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa2" role="region" aria-labelledby="tqb2" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Трафік</b><span>Реклама в Meta, Google і LinkedIn. По кожному каналу окрема ціна заявки.</span></li></ul>
+        <div class="tq-v" data-svc="traffic" data-name="Трафік"></div>
         <div class="tq-cta"><a class="btn btn-primary" href="#contact">Обговорити задачу</a><a class="tq-more" href="traffic.html">Докладніше про трафік <span aria-hidden="true">→</span></a></div>
       </div>
-      <button class="tq-b" type="button" id="tqb3" aria-controls="tqa3" aria-expanded="false"><span class="tq-n">3</span><span class="tq-t">«Хочу, щоб нас знали і довіряли»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <button class="tq-b" type="button" id="tqb3" aria-controls="tqa3" aria-expanded="false"><span class="tq-n">3</span><span class="tq-t"><b>Продюсування</b><i>«Хочу, щоб нас знали і довіряли»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa3" role="region" aria-labelledby="tqb3" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Продюсування</b><span>YouTube, Instagram, TikTok: сценарії, зйомка, монтаж і ведення акаунтів.</span></li></ul>
+        <div class="tq-v" data-svc="production" data-name="Продюсування"></div>
         <div class="tq-cta"><a class="btn btn-primary" href="#contact">Обговорити задачу</a><a class="tq-more" href="production.html">Докладніше про SMM і продюсування <span aria-hidden="true">→</span></a></div>
       </div>
-      <button class="tq-b" type="button" id="tqb4" aria-controls="tqa4" aria-expanded="false"><span class="tq-n">4</span><span class="tq-t">«Потрібні B2B-клієнти»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <button class="tq-b" type="button" id="tqb4" aria-controls="tqa4" aria-expanded="false"><span class="tq-n">4</span><span class="tq-t"><b>Outreach</b><i>«Потрібні B2B-клієнти»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa4" role="region" aria-labelledby="tqb4" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Outreach</b><span>Холодні розсилки в LinkedIn та email: знаходимо контакти і пишемо першими.</span></li></ul>
+        <div class="tq-v" data-svc="outreach" data-name="Outreach"></div>
         <div class="tq-cta"><a class="btn btn-primary" href="#contact">Обговорити задачу</a><a class="tq-more" href="outreach.html">Докладніше про outreach <span aria-hidden="true">→</span></a></div>
       </div>
-      <button class="tq-b" type="button" id="tqb5" aria-controls="tqa5" aria-expanded="false"><span class="tq-n">5</span><span class="tq-t">«Хочу, щоб нас радив ChatGPT»</span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <button class="tq-b" type="button" id="tqb5" aria-controls="tqa5" aria-expanded="false"><span class="tq-n">5</span><span class="tq-t"><b>Видимість у ШІ і реклама в ChatGPT</b><i>«Хочу, щоб нас радив ChatGPT»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
       <div class="tq-a" id="tqa5" role="region" aria-labelledby="tqb5" hidden>
         <div class="tq-lvl">Рівень 2 · Інструменти</div>
         <ul class="tq-s"><li><b>Видимість у ШІ</b><span>Щоб ChatGPT, Gemini і Perplexity радили саме вас.</span></li><li><b>Реклама в ChatGPT</b><span>Новий канал, де конкурентів поки мало.</span></li></ul>
+        <div class="tq-v" data-svc="ai" data-name="Видимість у ШІ і реклама в ChatGPT"></div>
         <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
       </div>
-      <button class="tq-b" type="button" id="tqb6" aria-controls="tqa6" aria-expanded="false"><span class="tq-n">6</span><span class="tq-t">«Заявки є, але вони губляться»</span><span class="tq-ar" aria-hidden="true">→</span></button>
-      <div class="tq-a" id="tqa6" role="region" aria-labelledby="tqb6" hidden>
+    </div>
+    <div class="tq reveal" id="tq-dev" role="tabpanel" aria-labelledby="tqt-dev" hidden>
+      <button class="tq-b is-on" type="button" id="tqb6" aria-controls="tqa6" aria-expanded="true"><span class="tq-n">1</span><span class="tq-t"><b>Сайти і лендинги</b><i>«Трафік є, а сайт не продає»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa6" role="region" aria-labelledby="tqb6">
         <div class="tq-lvl">Рівень 3 · Рішення</div>
-        <ul class="tq-s"><li><b>Автоматизації</b><span>CRM, чат-боти і обробка заявок без ручної роботи.</span></li><li><b>Сайти і лендинги</b><span>Сторінки, які перетворюють трафік на звернення.</span></li><li><b>Застосунки</b><span>Власний продукт для клієнтів або команди.</span></li></ul>
+        <ul class="tq-s"><li><b>Сайти і лендинги</b><span>Сторінки, які перетворюють трафік на звернення.</span></li></ul>
+        <div class="tq-v" data-svc="sites" data-name="Сайти і лендинги"></div>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb7" aria-controls="tqa7" aria-expanded="false"><span class="tq-n">2</span><span class="tq-t"><b>Застосунки</b><i>«Потрібен власний продукт»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa7" role="region" aria-labelledby="tqb7" hidden>
+        <div class="tq-lvl">Рівень 3 · Рішення</div>
+        <ul class="tq-s"><li><b>Застосунки</b><span>Власний продукт для клієнтів або команди.</span></li></ul>
+        <div class="tq-v" data-svc="apps" data-name="Застосунки"></div>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb8" aria-controls="tqa8" aria-expanded="false"><span class="tq-n">3</span><span class="tq-t"><b>Бот-менеджер</b><i>«Заявки є, але вони губляться»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa8" role="region" aria-labelledby="tqb8" hidden>
+        <div class="tq-lvl">Рівень 3 · Рішення</div>
+        <ul class="tq-s"><li><b>Бот-менеджер</b><span>CRM, чат-боти і обробка заявок без ручної роботи.</span></li></ul>
+        <div class="tq-v" data-svc="bot" data-name="Бот-менеджер"></div>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb9" aria-controls="tqa9" aria-expanded="false"><span class="tq-n">4</span><span class="tq-t"><b>Автоматизація пошти</b><i>«Пошта забирає пів дня»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa9" role="region" aria-labelledby="tqb9" hidden>
+        <div class="tq-lvl">Рівень 3 · Рішення</div>
+        <ul class="tq-s"><li><b>Автоматизація пошти</b><span>Розбір вхідних, відповіді й нагадування без ручної роботи.</span></li></ul>
+        <div class="tq-v" data-svc="mail" data-name="Автоматизація пошти"></div>
+        <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+      </div>
+      <button class="tq-b" type="button" id="tqb10" aria-controls="tqa10" aria-expanded="false"><span class="tq-n">5</span><span class="tq-t"><b>Фіноблік і ERP</b><i>«Не бачу реальних цифр бізнесу»</i></span><span class="tq-ar" aria-hidden="true">→</span></button>
+      <div class="tq-a" id="tqa10" role="region" aria-labelledby="tqb10" hidden>
+        <div class="tq-lvl">Рівень 3 · Рішення</div>
+        <ul class="tq-s"><li><b>Фіноблік і ERP</b><span>Доходи, витрати й залишки в одній системі замість таблиць.</span></li></ul>
+        <div class="tq-v" data-svc="erp" data-name="Фіноблік і ERP"></div>
         <a class="btn btn-primary" href="#contact">Обговорити задачу</a>
       </div>
     </div>
@@ -991,8 +1050,9 @@ footer .brand img{width:26px;height:26px}
       m+='<div class="cl-pic" style="--a:1.778">'+(c.hvid?lv(c.hvid,c.img[1]):'<img src="img/'+c.img[0]+'" alt="'+c.img[1]+'">')+'<img class="ins" src="img/'+c.ins[0]+'" alt="'+c.ins[1]+'"></div>';ar+=1.778;n++;
     }
     (c.vids||[]).forEach(function(v){m+='<div class="cm-v" style="--a:.5625">'+lv(v)+'</div>';ar+=.5625;n++});
+    var g=c.grid&&n>c.grid?c.grid:0;if(g){ar=g*.5625;n=g}
     var kind=!n?'nomedia':ar<2?'side':'top';
-    var h=n?'<div class="cm" style="--ar:'+ar.toFixed(3)+';--g:'+((n-1)*10)+'px">'+m+'</div>':'';
+    var h=n?'<div class="cm'+(g?' cm-g':'')+'" style="--ar:'+ar.toFixed(3)+';--g:'+((n-1)*10)+'px;--n:'+n+'">'+m+'</div>':'';
     h+='<div class="cx"><div class="cx-l"><span class="niche-l">'+c.niche+'</span><h3>'+c.title+'</h3>';
     h+='<div class="cl-big"><b>'+c.big+'</b><span>'+c.bigl+'</span></div>';
     if(c.bars){
@@ -1093,10 +1153,25 @@ footer .brand img{width:26px;height:26px}
 </script>
 <script>
 (function(){
-  var tq=document.getElementById('tq');if(!tq)return;
-  var bs=tq.querySelectorAll('.tq-b');
-  [].forEach.call(bs,function(b){b.addEventListener('click',function(){
-    [].forEach.call(bs,function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-expanded',on?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  var tabs=document.querySelectorAll('.tqt-b');if(!tabs.length)return;
+  /* svcVid: послуга -> файл у media/ (без розширення). Порожньо, доки Дамир не здасть відео. */
+  var svcVid={};
+  var PREVIEW=!!window.KZN_PREVIEW;
+  [].forEach.call(document.querySelectorAll('.tq-v'),function(el){
+    var f=svcVid[el.dataset.svc];
+    if(f)el.innerHTML='<video controls playsinline preload="none" poster="media/'+f+'.jpg" src="media/'+f+'.mp4" aria-label="Відео про послугу: '+el.dataset.name+'"></video>';
+    else if(PREVIEW)el.innerHTML='<div class="tq-v-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg><b>Відео: '+el.dataset.name+'</b><span>Місце під горизонтальне відео 16:9. На сайті блок з’явиться, коли буде файл.</span></div>';
+  });
+  function stop(root){[].forEach.call(root.querySelectorAll('video'),function(v){v.pause()})}
+  [].forEach.call(document.querySelectorAll('.tq'),function(tq){
+    var bs=tq.querySelectorAll('.tq-b');
+    [].forEach.call(bs,function(b){b.addEventListener('click',function(){
+      stop(tq);
+      [].forEach.call(bs,function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-expanded',on?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+    });});
+  });
+  [].forEach.call(tabs,function(t){t.addEventListener('click',function(){
+    [].forEach.call(tabs,function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(!on)stop(p);else p.classList.add('in');});
   });});
 })();
 </script>
