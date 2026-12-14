@@ -431,6 +431,10 @@ footer .brand img{width:26px;height:26px}
 .st-m>*{flex:1 1 0;min-width:0;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--ink-2);object-fit:cover;display:block;width:100%}
 @media(max-width:759px){.st-m{margin:0 -22px;padding:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.st-m::-webkit-scrollbar{display:none}.st-m>*{flex:0 0 46%;scroll-snap-align:center}}
 .st-b{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.st-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.st-lg{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;background:#fff}
+.st-lg img{display:block;height:24px;width:auto}
+.st-cr{display:block;width:52px;height:52px;object-fit:contain}
 .st-k{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .st h3{font-size:clamp(22px,2.5vw,32px);line-height:1.15;text-wrap:balance}
 .st p{font-size:16px;line-height:1.55;color:var(--muted)}
@@ -670,7 +674,7 @@ footer .brand img{width:26px;height:26px}
     <article class="st st-dark reveal">
       <div class="st-m st-4" id="stDia"></div>
       <div class="st-b">
-        <span class="st-k">Для міста · Дія.Бізнес Одеса</span>
+        <div class="st-h"><span class="st-lg"><img src="img/logos/diia-business.png" alt="Дія.Бізнес" width="104" height="24" loading="lazy"></span><span class="st-k">Для міста · Одеса</span></div>
         <h3>Знімаємо людей, які змінюють Одесу</h3>
         <p>Співпрацю з центром Дія.Бізнес ми почали з чотирьох відео про тих, хто розвиває український бізнес і робить його доступнішим. Хотіли показати, як підприємці й громадські ініціативи відкривають більше можливостей для людей і знаходять рішення для щоденних викликів.</p>
         <ul class="st-l">
@@ -685,7 +689,7 @@ footer .brand img{width:26px;height:26px}
     <article class="st st-rev reveal">
       <div class="st-m st-3" id="stDu"></div>
       <div class="st-b">
-        <span class="st-k">Для освіти · ДУІТЗ</span>
+        <div class="st-h"><img class="st-cr" src="img/logos/duitz.png" alt="Герб ДУІТЗ" width="52" height="52" loading="lazy"><span class="st-k">Для освіти · ДУІТЗ</span></div>
         <h3>Від теорії до практики: студенти у нашій студії</h3>
         <p>4 грудня студенти й викладачі Державного університету інтелектуальних технологій і зв’язку прийшли до нас на воркшоп. Вони побачили знімальний процес зсередини і самі стали за камеру.</p>
         <div class="st-f">
@@ -958,10 +962,10 @@ footer .brand img{width:26px;height:26px}
      facts:[['2','компанії в активних переговорах']],vids:['maxus-p4','maxus-p5','maxus-3','maxus-2','maxus-1'],link:['https://www.instagram.com/maxusplus','Instagram Maxus Plus'],
      inside:'Зняли виробництво в Одесі і контроль якості, підготували Reels і B2B-контент для LinkedIn, <b>запустили рекламу в LinkedIn і аутрич.</b>',mix:['short','li','site'],note:'Закупівельник бачить виробництво на відео ще до першого листа. <b>Аутрич відкриває розмову, контент додає довіри.</b>'},
     {type:'YouTube',tab:'Коледж IHCL',copy:['Посилити впізнаваність коледжу серед англомовної аудиторії і знайомити студентів з магістерськими програмами.','Стратегія каналу, сценарії довгих відео та Shorts про психологію й технології.','5 300 підписників за 5 місяців і 2,95 млн переглядів за один місяць.'],niche:'Освіта · коледж у Лондоні IHCL',title:'Студенти на магістерські програми через YouTube',big:'2,95 млн',bigl:'переглядів за 1 місяць',
-     img:['case-ihcl.webp','Ведучий на тлі Лондона'],ins:['case-ihcl-stats.webp','Аналітика YouTube-каналу коледжу'],facts:[['0 → 5 300','підписників за 5 місяців']],
-     inside:yInside,hvid:'ihcl-h1',vids:['ihcl-s1','ihcl-s2'],link:['https://www.youtube.com/@IHCL_education','YouTube-канал IHCL'],mix:['yt'],note:'Абітурієнт знайомиться з коледжем через відео. <b>Рішення про вступ він ухвалює ще до заявки.</b>'},
+     img:['case-ihcl.webp','Інтерв’ю із засновниками коледжу IHCL'],ins:['case-ihcl-stats.webp','Аналітика YouTube-каналу коледжу'],facts:[['0 → 5 300','підписників за 5 місяців']],
+     inside:yInside,hvid:'ihcl-h2',vids:['ihcl-v6','ihcl-s1'],link:['https://www.youtube.com/@IHCL_education','YouTube-канал IHCL'],mix:['yt'],note:'Абітурієнт знайомиться з коледжем через відео. <b>Рішення про вступ він ухвалює ще до заявки.</b>'},
     {type:'Контент',tab:'Юлія Науменко',copy:['Посилити позиціонування Юлії як експертки з нутриціології і налагодити регулярний випуск відео.','Короткі відео для Instagram, зйомка і монтаж навчальних лекцій.','Понад 500 000 переглядів за темпу понад 30 відео на місяць.'],niche:'Юлія Науменко · нутриціологія',title:'Регулярні відео, які пояснюють складне простими словами',big:'500 000+',bigl:'переглядів відеоконтенту',
-     facts:[['30+','відео на місяць']],vids:['naum-1','naum-2','naum-3'],link:['https://www.instagram.com/ulichka_naumenko','Instagram Юлії Науменко'],
+     facts:[['30+','відео на місяць']],vids:['naum-1','naum-2','naum-3','naum-5','naum-6','naum-7'],grid:3,link:['https://www.instagram.com/ulichka_naumenko','Instagram Юлії Науменко'],
      inside:'Короткі відео для Instagram, зйомка і монтаж навчальних лекцій.',mix:['short','ig'],note:'Експертка в стрічці кілька разів на тиждень. <b>Аудиторія звикає і повертається.</b>'},
     {type:'YouTube',tab:'Школа німецької',copy:['Познайомити майбутніх учнів з методикою Ольги Стецюк ще до першого уроку.','Сценарії довгих відео та Shorts про мовний щоденник, розмовну практику й інші прикладні теми.','Понад 7 000 переглядів першого відео і 187 000 переглядів за два місяці.'],niche:'Освіта · школа німецької Ольги Стецюк',title:'Експертність викладача стала контентом, що приводить учнів',big:'187 000',bigl:'переглядів за 2 місяці',
      img:['case-de.webp','Викладачка німецької мови в кадрі'],ins:['case-de-stats.webp','Аналітика YouTube-каналу школи'],facts:[['7 000+','переглядів з першого відео']],
