@@ -420,6 +420,12 @@ footer .brand img{width:26px;height:26px}
 .act-n small{display:block;margin-top:6px;font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted)}
 .act-l{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
 .act-l:hover{text-decoration:underline}
+.act.feat{background:var(--ink);border-color:var(--ink);color:#fff}
+.act.feat .act-b2{justify-content:flex-end;padding:28px;gap:12px}
+.act.feat h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.act.feat p{color:rgba(255,255,255,.78);font-size:15.5px}
+.act.feat .act-n{font-size:clamp(40px,5vw,58px);order:-1;margin-bottom:auto}
+.act.feat .act-n small{color:var(--muted-l);font-size:14px}
 .act-more{margin-top:18px;font-size:14px;color:var(--muted)}
 
 /* founder: quote + lecture */
@@ -840,7 +846,7 @@ footer .brand img{width:26px;height:26px}
      img:['case-dent.webp','Лікар-імплантолог під час операції'],ins:['case-dent-stats.webp','Аналітика YouTube-каналу стоматології'],facts:[['0 → 10 580','підписників за 14 місяців']],
      inside:yInside,hvid:'dent-h1',vids:['dent-s1','dent-s2','dent-s3'],link:['https://www.youtube.com/@stupnitskii.viktor','YouTube-канал лікаря'],mix:['yt'],note:'Пацієнт бачить лікаря на відео ще до візиту. <b>Довіра, за яку не треба платити.</b>'},
     {type:'B2B',tab:'Maxus Plus',copy:['Представити українського виробника інвентарю для прибирання європейським закупівельникам і налагодити прямий контакт.','Зняли одеське виробництво й контроль якості, підготували Reels і B2B-контент, запустили рекламу в LinkedIn та аутрич.','11 європейських компаній увійшли в роботу, з двома йдуть активні переговори.'],niche:'Виробник інвентарю для прибирання · Європа',title:'Прямий контакт з європейськими закупівельниками',big:'11',bigl:'європейських компаній увійшли в роботу завдяки аутричу',
-     facts:[['2','компанії в активних переговорах']],vids:['maxus-1','maxus-2','maxus-3','maxus-4'],link:['https://www.instagram.com/maxusplus','Instagram Maxus Plus'],
+     facts:[['2','компанії в активних переговорах']],vids:['maxus-p4','maxus-p5','maxus-3','maxus-2','maxus-1'],link:['https://www.instagram.com/maxusplus','Instagram Maxus Plus'],
      inside:'Зняли виробництво в Одесі і контроль якості, підготували Reels і B2B-контент для LinkedIn, <b>запустили рекламу в LinkedIn і аутрич.</b>',mix:['short','li','site'],note:'Закупівельник бачить виробництво на відео ще до першого листа. <b>Аутрич відкриває розмову, контент додає довіри.</b>'},
     {type:'YouTube',tab:'Коледж IHCL',copy:['Посилити впізнаваність коледжу серед англомовної аудиторії і знайомити студентів з магістерськими програмами.','Стратегія каналу, сценарії довгих відео та Shorts про психологію й технології.','5 300 підписників за 5 місяців і 2,95 млн переглядів за один місяць.'],niche:'Освіта · коледж у Лондоні IHCL',title:'Студенти на магістерські програми через YouTube',big:'2,95 млн',bigl:'переглядів за 1 місяць',
      img:['case-ihcl.webp','Ведучий на тлі Лондона'],ins:['case-ihcl-stats.webp','Аналітика YouTube-каналу коледжу'],facts:[['0 → 5 300','підписників за 5 місяців']],
@@ -850,12 +856,12 @@ footer .brand img{width:26px;height:26px}
      inside:'Короткі відео для Instagram, зйомка і монтаж навчальних лекцій.',mix:['short','ig'],note:'Експертка в стрічці кілька разів на тиждень. <b>Аудиторія звикає і повертається.</b>'},
     {type:'YouTube',tab:'Школа німецької',copy:['Познайомити майбутніх учнів з методикою Ольги Стецюк ще до першого уроку.','Сценарії довгих відео та Shorts про мовний щоденник, розмовну практику й інші прикладні теми.','Понад 7 000 переглядів першого відео і 187 000 переглядів за два місяці.'],niche:'Освіта · школа німецької Ольги Стецюк',title:'Експертність викладача стала контентом, що приводить учнів',big:'187 000',bigl:'переглядів за 2 місяці',
      img:['case-de.webp','Викладачка німецької мови в кадрі'],ins:['case-de-stats.webp','Аналітика YouTube-каналу школи'],facts:[['7 000+','переглядів з першого відео']],
-     inside:yInside,vids:['de-s1','de-s2'],link:['https://www.youtube.com/@olia_stetsiuk','YouTube-канал школи'],mix:['yt'],note:'Учень приходить до викладача, якого вже бачив на відео. <b>Канал працює як перший урок.</b>'},
+     inside:yInside,hvid:'de-h1',vids:['de-s1','de-s2'],link:['https://www.youtube.com/@olia_stetsiuk','YouTube-канал школи'],mix:['yt'],note:'Учень приходить до викладача, якого вже бачив на відео. <b>Канал працює як перший урок.</b>'},
     {type:'YouTube',tab:'Годинники',copy:['Розвинути канал, який формує довіру до автора як експерта з преміальних годинників.','Огляди, порівняння моделей, історії брендів і поради з вибору годинника.','51 000 переглядів і понад 1 400 годин перегляду на новому каналі.'],niche:'Особистий бренд · люксові годинники',title:'Новий канал з оглядами, історіями брендів і порівняннями',big:'51 000',bigl:'переглядів на новому каналі',
      img:['case-watch.webp','Автор каналу про годинники'],ins:['case-watch-stats.webp','Аналітика YouTube-каналу про годинники'],facts:[['1 400+','годин перегляду']],
      inside:yInside,hvid:'watch-h1',vids:['watch-s1','watch-s2'],link:['https://www.youtube.com/@ItsTimeVlad','YouTube-канал про годинники'],mix:['yt'],note:'Довгі огляди тримають увагу. <b>Глядач дивиться годинами і запам’ятовує автора.</b>'},
     {type:'Контент і ШІ',tab:'Present by Niko',copy:['Спростити вибір і замовлення дитячих подарунків онлайн і скоротити ручну роботу команди.','Сайт, сімейні Reels і розпаковки, реклама з переходом у Direct, ШІ-відповіді на повідомлення і автоматизації для фінвідділу.','645 діалогів у Direct по ₴35,48 за діалог з 21 листопада до 6 грудня 2026 року.'],niche:'Дитячі подарунки · Instagram',title:'Сайт, сімейні Reels і ШІ-відповіді в Direct',big:'645',bigl:'діалогів у Direct з реклами',
-     facts:[['₴35,48','середня ціна діалогу']],vids:['niko-1'],link:['https://www.instagram.com/present_by_niko','Instagram Present by Niko'],
+     facts:[['₴35,48','середня ціна діалогу']],vids:['niko-514984','niko-514983','niko-514991','niko-514992'],link:['https://www.instagram.com/present_by_niko','Instagram Present by Niko'],
      src:'21 листопада - 6 грудня 2026.',inside:'Створили сайт, Reels і розпаковки, запустили рекламу з переходом у Direct і <b>ШІ-автоматизацію відповідей.</b>',mix:['short','ig','meta','site','bot','fin'],note:'Реклама веде в Direct, <b>ШІ відповідає на повідомлення одразу.</b>'},
     {type:'Реклама',tab:'Медцентр, Полтава',copy:['Залучати заявки на консультації за пріоритетними послугами і порівняти ціну звернення з різних форматів.','8 статичних і 4 відеокреативи, облік звернень, тест шляхів до заявки: Direct, квізи, лід-форми.','Кожна п’ята переписка стала записом: 10 підтверджених записів по $19,97.'],niche:'Медичний центр · Полтава',title:'Кожна п’ята переписка стала записом на прийом',big:'$19,97',bigl:'ціна підтвердженого запису',
      bars:[['Переписки','49',100,0],['Записи','10',24,1]],facts:[['20%','переписок дійшли до запису'],['10','записів підтвердила клініка']],
@@ -998,7 +1004,7 @@ footer .brand img{width:26px;height:26px}
 
   // activities feed: add new items to the top of this list
   var acts=[
-    {v:'dia-1',wide:1,tag:'Дія.Бізнес · Одеса',title:'Серія відео з центром Дія.Бізнес',text:'Чотири відео про людей, які розвивають український бізнес: команда центру, Олена Іванова (корекційний центр «Казка»), Юрій Степанець (ГО «Пішло-поїхало») і Олександр Поденний («Новатек-Електро»).'},
+    {wide:1,feat:1,tag:'Дія.Бізнес · Одеса',num:'4 відео',numl:'про людей, які змінюють свої міста',title:'Серія відео з центром Дія.Бізнес',text:'Чотири відео про людей, які розвивають український бізнес: команда центру, Олена Іванова (корекційний центр «Казка»), Юрій Степанець (ГО «Пішло-поїхало») і Олександр Поденний («Новатек-Електро»).'},
     {v:'ach-heritage',tag:'Heritage Group',title:'ЖК Heritage і оперна співачка',text:'Рілс з Лолітою Мощенко, артисткою Одеського театру опери та балету: культура Одеси в голосі й архітектурі ЖК.',num:'173 тис.',numl:'переглядів, колаборація з акаунтом співачки',link:['https://www.instagram.com/reels/DdqlnnZq7aA/','Дивитися рілс']},
     {v:'ach-taxes',tag:'Податки · Instagram',title:'Рілси для акаунта про податки',text:'Знімаємо рілси для блогу про податки та фінансові схеми.',num:'264 тис.',numl:'переглядів найкращого рілсу',link:['https://www.instagram.com/reel/DeMX5X_IMZX/','Дивитися рілс']},
     {v:'ach-zeekr',tag:'Zeekr · BKA Odessa',title:'Презентація Zeekr 8X у салоні',text:'Зняли 2 рілси на заході: один з рекламою, другий органічно.',num:'11 тис.',numl:'переглядів першого рілсу',link:['https://www.instagram.com/reels/DcQdp5zoTDE/','Дивитися рілс']},
@@ -1007,7 +1013,7 @@ footer .brand img{width:26px;height:26px}
     {v:'ach-masho',tag:'Аерозйомка',title:'МАШО з висоти',text:'Зняли з дрона Міжнародну академічну школу Одеса та її територію для рілсу про середовище, в якому навчаються діти.',link:['https://www.instagram.com/reels/Db8zjQNowN7/','Дивитися рілс']},
     {v:'ach-arina',tag:'Експертні рілси',title:'Аріна Тимофєєва',text:'Спершу рілси для майстра лазерної епіляції, згодом для просування Аріни як експерта з ведення бізнесу.',num:'7,9 тис.',numl:'переглядів бізнес-рілсів',link:['https://www.instagram.com/reel/DcHk7F_N7bQ/','Дивитися рілс']},
     {v:'ach-pbn',tag:'Нерухомість',title:'Квартира з видом на море',text:'Для «Першого Банку Нерухомості» зняли рілс і повний відеоогляд елітної квартири на YouTube.',link:['https://www.instagram.com/reel/Dc_B5tQC0gk/','Дивитися рілс']},
-    {v:'ach-gsv',tag:'Страхування',title:'GSV Group: 3 експертні рілси',text:'З керівником страхової компанії: міні-КАСКО проти КАСКО з анімованою таблицею, мультиплікаційна історія про поліс і супровід при ДТП.'}
+    {v:'ach-gsv',tag:'Страхування',title:'GSV Group: 3 експертні рілси',text:'З керівником страхової компанії: міні-КАСКО проти КАСКО з анімованою таблицею, мультиплікаційна історія про поліс і супровід при ДТП.',link:['https://drive.google.com/file/d/1xIMDzc9CvxaAQAtVFnDRpfy8LFoUbrcO/view','Дивитися рілс']}
   ];
   var actRow=document.getElementById('actRow');
   if(actRow){
@@ -1015,7 +1021,7 @@ footer .brand img{width:26px;height:26px}
       var m=a.v?'<div class="act-m">'+lv(a.v,a.title)+'<span class="act-t">'+a.tag+'</span></div>':'<div class="act-m none"></div>';
       var n=a.num?'<div class="act-n">'+a.num+'<small>'+a.numl+'</small></div>':'';
       var l=a.link?'<a class="act-l" href="'+a.link[0]+'" target="_blank" rel="noopener">'+a.link[1]+' ↗</a>':'';
-      return '<article class="act'+(a.wide?' wide':'')+'" role="listitem">'+m+'<div class="act-b2">'+(a.v?'':'<span class="niche-l" style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+a.tag+'</span>')+'<h3>'+a.title+'</h3><p>'+a.text+'</p>'+n+l+'</div></article>';
+      return '<article class="act'+(a.wide?' wide':'')+(a.feat?' feat':'')+'" role="listitem">'+m+'<div class="act-b2">'+(a.v?'':'<span class="niche-l" style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+a.tag+'</span>')+'<h3>'+a.title+'</h3><p>'+a.text+'</p>'+n+l+'</div></article>';
     }).join('');
     watchLoops(actRow);
     var step=function(d){actRow.scrollBy({left:d*(actRow.querySelector('.act:not(.wide)')||actRow.firstChild).offsetWidth*1.05,behavior:'smooth'})};
