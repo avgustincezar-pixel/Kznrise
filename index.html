@@ -396,35 +396,49 @@ footer .brand img{width:26px;height:26px}
 }
 @media(max-width:480px){.cm{margin:0 -22px;padding:0 22px}}
 
-/* activities feed */
+/* activities: two stories + reel strip */
 #activity{background:var(--cream-2)}
-.act-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.st{display:grid;gap:24px;margin-top:40px;padding:22px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.st>*{min-width:0}
+.st-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.st+.st{margin-top:16px}
+@media(min-width:1000px){.st{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;padding:32px;align-items:center}.st-rev .st-m{order:2}.st-rev{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.st-m{display:flex;gap:8px}
+.st-m>*{flex:1 1 0;min-width:0;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--ink-2);object-fit:cover;display:block;width:100%}
+@media(max-width:759px){.st-m{margin:0 -22px;padding:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.st-m::-webkit-scrollbar{display:none}.st-m>*{flex:0 0 46%;scroll-snap-align:center}}
+.st-b{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.st-k{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.st h3{font-size:clamp(22px,2.5vw,32px);line-height:1.15;text-wrap:balance}
+.st p{font-size:16px;line-height:1.55;color:var(--muted)}
+.st-dark p{color:rgba(255,255,255,.8)}
+.st-l{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.st-l li{padding:12px 14px;border:1px solid var(--line-l);border-radius:var(--r-s);background:var(--ink-2)}
+.st-l b{display:block;font-size:15px}
+.st-l span{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted-l)}
+.st-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.st-f div{padding:14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--cream)}
+.st-f b{display:block;font-family:var(--head);font-weight:700;font-size:28px;line-height:1;color:var(--accent)}
+.st-f span{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.act-head{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:56px}
+.act-h{font-family:var(--body);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .act-nav{display:none;gap:8px}
 @media(min-width:760px){.act-nav{display:flex}}
-.act-b{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:700 18px var(--body);color:var(--text);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.act-b{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:700 17px var(--body);color:var(--text);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .act-b:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.act-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:36px -16px 0;padding:0 16px 4px}
+.act-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:16px -16px 0;padding:0 16px 4px;scroll-padding:0 16px}
 .act-row::-webkit-scrollbar{display:none}
-@media(min-width:760px){.act-row{margin:40px -32px 0;padding:0 32px 4px;scroll-padding:0 32px}}
-.act{flex:0 0 auto;width:min(78vw,290px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.act.wide{width:min(88vw,560px)}
-.act-m{position:relative;height:380px;background:var(--ink-2);overflow:hidden}
-@media(max-width:759px){.act-m{height:340px}}
-.act-m video,.act-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.act-m.none{height:0}
-.act-t{position:absolute;left:12px;top:12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(12,13,16,.72);color:#fff;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.act-b2{display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;flex:1}
-.act-b2 h3{font-size:17px;line-height:1.25}
-.act-b2 p{font-size:14.5px;line-height:1.5;color:var(--muted)}
-.act-n{font-family:var(--head);font-weight:700;font-size:26px;line-height:1;color:var(--accent);margin-top:2px}
-.act-n small{display:block;margin-top:6px;font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted)}
-.act-l{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+@media(min-width:760px){.act-row{margin:16px -32px 0;padding:0 32px 4px;scroll-padding:0 32px}}
+.mini{flex:0 0 auto;width:min(44vw,176px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.mini-m{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--ink-2)}
+.mini-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mini-m::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(12,13,16,.85),rgba(12,13,16,0))}
+.mini-n{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;color:#fff;font-family:var(--head);font-weight:700;font-size:20px;line-height:1}
+.mini-n small{display:block;margin-top:4px;font-family:var(--body);font-weight:600;font-size:12px;color:rgba(255,255,255,.8)}
+.mini b{font-size:14.5px;line-height:1.3;font-weight:700}
+.mini span.mini-t{font-size:12.5px;color:var(--muted);margin-top:-6px}
+.mini:hover b{color:var(--accent)}
+.act-l{font-size:14.5px;font-weight:700;color:var(--accent);text-decoration:none}
 .act-l:hover{text-decoration:underline}
-.act.multi{width:min(88vw,760px)}
-.act-m.row{display:flex;gap:4px}
-.act-m.row video{position:static;flex:1 1 0;min-width:0;height:100%}
-@media(max-width:759px){.act-m.row video:nth-of-type(n+3){display:none}}
-.act-more{margin-top:18px;font-size:14px;color:var(--muted)}
 
 /* founder: quote + lecture */
 .vl{background:var(--cream)}
@@ -618,21 +632,52 @@ footer .brand img{width:26px;height:26px}
   </div>
 </section>
 
-<!-- 2b. Activities: стрічка зйомок і проєктів -->
+<!-- 2b. Activities: дві історії + стрічка зйомок -->
 <section id="activity">
   <div class="wrap">
-    <div class="act-head reveal">
-      <div>
-        <div class="eyebrow">Активності та досягнення</div>
-        <h2>Що ми знімаємо поза кейсами</h2>
+    <div class="reveal">
+      <div class="eyebrow">Поза клієнтськими проєктами</div>
+      <h2 style="max-width:18ch">Що ми робимо для Одеси</h2>
+      <p class="lead muted">Знімаємо людей, які розвивають місто, і відкриваємо студію для студентів.</p>
+    </div>
+
+    <article class="st st-dark reveal">
+      <div class="st-m st-4" id="stDia"></div>
+      <div class="st-b">
+        <span class="st-k">Для міста · Дія.Бізнес Одеса</span>
+        <h3>Знімаємо людей, які змінюють Одесу</h3>
+        <p>Співпрацю з центром Дія.Бізнес ми почали з чотирьох відео про тих, хто розвиває український бізнес і робить його доступнішим. Хотіли показати, як підприємці й громадські ініціативи відкривають більше можливостей для людей і знаходять рішення для щоденних викликів.</p>
+        <ul class="st-l">
+          <li><b>Команда центру</b><span>Дія.Бізнес Одеса</span></li>
+          <li><b>Олена Іванова</b><span>корекційний центр «Казка»</span></li>
+          <li><b>Юрій Степанець</b><span>ГО «Пішло-поїхало»</span></li>
+          <li><b>Олександр Поденний</b><span>«Новатек-Електро»</span></li>
+        </ul>
       </div>
+    </article>
+
+    <article class="st st-rev reveal">
+      <div class="st-m st-3" id="stDu"></div>
+      <div class="st-b">
+        <span class="st-k">Для освіти · ДУІТЗ</span>
+        <h3>Від теорії до практики: студенти у нашій студії</h3>
+        <p>4 грудня студенти й викладачі Державного університету інтелектуальних технологій і зв’язку прийшли до нас на воркшоп. Вони побачили знімальний процес зсередини і самі стали за камеру.</p>
+        <div class="st-f">
+          <div><b>3</b><span>спеціальності: журналістика, менеджмент, маркетинг</span></div>
+          <div><b>4.12</b><span>воркшоп на базі нашого продакшну</span></div>
+        </div>
+        <a class="act-l" href="https://suitt.edu.ua/2026/12/07/vid-teorii-do-praktyky-vykladachi-ta-zdobuvachi-vyshchoi-osvity-duitz-vidvidaly-didzhytal-ahentsiiu-kzn-rise/" target="_blank" rel="noopener">Новина на сайті університету ↗</a>
+      </div>
+    </article>
+
+    <div class="act-head reveal">
+      <h3 class="act-h">Ще ми знімаємо</h3>
       <div class="act-nav" aria-hidden="true">
         <button type="button" class="act-b" id="actPrev" tabindex="-1">←</button>
         <button type="button" class="act-b" id="actNext" tabindex="-1">→</button>
       </div>
     </div>
-    <div class="act-row" id="actRow" role="list" aria-label="Активності KZN Rise"></div>
-    <p class="act-more">Стрічка поповнюється: додаємо нові зйомки і проєкти.</p>
+    <div class="act-row" id="actRow" role="list" aria-label="Інші зйомки KZN Rise"></div>
   </div>
 </section>
 
@@ -1000,30 +1045,28 @@ footer .brand img{width:26px;height:26px}
   });
   select(0);
 
-  // activities feed: add new items to the top of this list
+  // activities: two stories + strip. New reels go to the top of `acts`.
+  var stDia=document.getElementById('stDia'),stDu=document.getElementById('stDu');
+  if(stDia){stDia.innerHTML=['dia-2','dia-1','dia-3','dia-4'].map(function(v){return lv(v,'Відео з серії для Дія.Бізнес Одеса')}).join('');watchLoops(stDia)}
+  if(stDu){stDu.innerHTML=lv('duitz-1','Воркшоп для студентів ДУІТЗ в офісі KZN Rise')+'<img src="media/duitz-f1.jpg" alt="Студентка за камерою в студії KZN Rise" loading="lazy"><img src="media/duitz-f2.jpg" alt="Студенти й викладачі ДУІТЗ з командою KZN Rise" loading="lazy">';watchLoops(stDu)}
   var acts=[
-    {vs:['dia-1','dia-2','dia-3','dia-4'],tag:'Дія.Бізнес · Одеса',title:'Серія відео з центром Дія.Бізнес',text:'Чотири відео про людей, які розвивають український бізнес: команда центру, Олена Іванова (корекційний центр «Казка»), Юрій Степанець (ГО «Пішло-поїхало») і Олександр Поденний («Новатек-Електро»). Хотіли показати, як підприємці й громадські ініціативи змінюють свої міста: відкривають більше можливостей для людей, діляться досвідом і знаходять рішення для щоденних викликів.'},
-    {v:'ach-heritage',tag:'Heritage Group',title:'ЖК Heritage і оперна співачка',text:'Рілс з Лолітою Мощенко, артисткою Одеського театру опери та балету: культура Одеси в голосі й архітектурі ЖК.',num:'173 тис.',numl:'переглядів, колаборація з акаунтом співачки',link:['https://www.instagram.com/reels/DdqlnnZq7aA/','Дивитися рілс']},
-    {v:'ach-taxes',tag:'Податки · Instagram',title:'Рілси для акаунта про податки',text:'Знімаємо рілси для блогу про податки та фінансові схеми.',num:'264 тис.',numl:'переглядів найкращого рілсу',link:['https://www.instagram.com/reel/DeMX5X_IMZX/','Дивитися рілс']},
-    {v:'ach-zeekr',tag:'Zeekr · BKA Odessa',title:'Презентація Zeekr 8X у салоні',text:'Зняли 2 рілси на заході: один з рекламою, другий органічно.',num:'11 тис.',numl:'переглядів першого рілсу',link:['https://www.instagram.com/reels/DcQdp5zoTDE/','Дивитися рілс']},
-    {v:'duitz-1',wide:1,tag:'Освіта · ДУІТЗ',title:'Студенти ДУІТЗ в офісі KZN Rise',text:'4 грудня студенти й викладачі журналістики, менеджменту і маркетингу Державного університету інтелектуальних технологій і зв’язку прийшли до нас на практичне заняття.',link:['https://suitt.edu.ua/2026/12/07/vid-teorii-do-praktyky-vykladachi-ta-zdobuvachi-vyshchoi-osvity-duitz-vidvidaly-didzhytal-ahentsiiu-kzn-rise/','Новина на сайті університету']},
-    {v:'ach-gorobets',tag:'Подкаст · YouTube',title:'Відеоподкаст адвоката Олексія Горобця',text:'38 хвилин з одеським блогером Сергієм Поляковим про розшук ТЦК, повістки та обшуки. З подкасту змонтували 6 рілсів.',link:['https://youtu.be/HAGHjnnpk-Q','Дивитися подкаст']},
-    {v:'ach-masho',tag:'Аерозйомка',title:'МАШО з висоти',text:'Зняли з дрона Міжнародну академічну школу Одеса та її територію для рілсу про середовище, в якому навчаються діти.',link:['https://www.instagram.com/reels/Db8zjQNowN7/','Дивитися рілс']},
-    {v:'ach-arina',tag:'Експертні рілси',title:'Аріна Тимофєєва',text:'Спершу рілси для майстра лазерної епіляції, згодом для просування Аріни як експерта з ведення бізнесу.',num:'7,9 тис.',numl:'переглядів бізнес-рілсів',link:['https://www.instagram.com/reel/DcHk7F_N7bQ/','Дивитися рілс']},
-    {v:'ach-pbn',tag:'Нерухомість',title:'Квартира з видом на море',text:'Для «Першого Банку Нерухомості» зняли рілс і повний відеоогляд елітної квартири на YouTube.',link:['https://www.instagram.com/reel/Dc_B5tQC0gk/','Дивитися рілс']},
-    {v:'ach-gsv',tag:'Страхування',title:'GSV Group: 3 експертні рілси',text:'З керівником страхової компанії: міні-КАСКО проти КАСКО з анімованою таблицею, мультиплікаційна історія про поліс і супровід при ДТП.',link:['https://drive.google.com/file/d/1xIMDzc9CvxaAQAtVFnDRpfy8LFoUbrcO/view','Дивитися рілс']}
+    {v:'ach-heritage',tag:'Heritage Group',title:'ЖК Heritage і оперна співачка Лоліта Мощенко',num:'173 тис.',numl:'переглядів',link:'https://www.instagram.com/reels/DdqlnnZq7aA/'},
+    {v:'ach-taxes',tag:'Блог про податки',title:'Рілси про податки і фінанси',num:'264 тис.',numl:'переглядів',link:'https://www.instagram.com/reel/DeMX5X_IMZX/'},
+    {v:'ach-zeekr',tag:'Zeekr · BKA Odessa',title:'Презентація Zeekr 8X у салоні',num:'11 тис.',numl:'переглядів',link:'https://www.instagram.com/reels/DcQdp5zoTDE/'},
+    {v:'ach-masho',tag:'МАШО',title:'Школа з висоти: зйомка з дрона',link:'https://www.instagram.com/reels/Db8zjQNowN7/'},
+    {v:'ach-gorobets',tag:'Адвокат Олексій Горобець',title:'Відеоподкаст і 6 рілсів з нього',link:'https://youtu.be/HAGHjnnpk-Q'},
+    {v:'ach-arina',tag:'Аріна Тимофєєва',title:'Експертні рілси про бізнес',num:'7,9 тис.',numl:'переглядів',link:'https://www.instagram.com/reel/DcHk7F_N7bQ/'},
+    {v:'ach-pbn',tag:'Перший Банк Нерухомості',title:'Огляд квартири з видом на море',link:'https://www.instagram.com/reel/Dc_B5tQC0gk/'},
+    {v:'ach-gsv',tag:'GSV Group',title:'3 експертні рілси про страхування',link:'https://drive.google.com/file/d/1xIMDzc9CvxaAQAtVFnDRpfy8LFoUbrcO/view'}
   ];
   var actRow=document.getElementById('actRow');
   if(actRow){
     actRow.innerHTML=acts.map(function(a){
-      var vs=a.vs||(a.v?[a.v]:[]);
-      var m=vs.length?'<div class="act-m'+(a.vs?' row':'')+'">'+vs.map(function(v){return lv(v,a.title)}).join('')+'<span class="act-t">'+a.tag+'</span></div>':'<div class="act-m none"></div>';
-      var n=a.num?'<div class="act-n">'+a.num+'<small>'+a.numl+'</small></div>':'';
-      var l=a.link?'<a class="act-l" href="'+a.link[0]+'" target="_blank" rel="noopener">'+a.link[1]+' ↗</a>':'';
-      return '<article class="act'+(a.wide?' wide':'')+(a.vs?' multi':'')+'" role="listitem">'+m+'<div class="act-b2">'+(vs.length?'':'<span class="niche-l" style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+a.tag+'</span>')+'<h3>'+a.title+'</h3><p>'+a.text+'</p>'+n+l+'</div></article>';
+      return '<a class="mini" role="listitem" href="'+a.link+'" target="_blank" rel="noopener"><div class="mini-m">'+lv(a.v,a.title)+
+        (a.num?'<div class="mini-n">'+a.num+'<small>'+a.numl+'</small></div>':'')+'</div><b>'+a.title+'</b><span class="mini-t">'+a.tag+'</span></a>';
     }).join('');
     watchLoops(actRow);
-    var step=function(d){actRow.scrollBy({left:d*(actRow.querySelector('.act:not(.wide)')||actRow.firstChild).offsetWidth*1.05,behavior:'smooth'})};
+    var step=function(d){actRow.scrollBy({left:d*actRow.firstChild.offsetWidth*3.2,behavior:'smooth'})};
     document.getElementById('actPrev').addEventListener('click',function(){step(-1)});
     document.getElementById('actNext').addEventListener('click',function(){step(1)});
   }
