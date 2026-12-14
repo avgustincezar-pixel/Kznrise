@@ -1,0 +1,4 @@
+logo-diia-business.png	Дія.Бізнес header lockup (icon + "Бізнес"), screenshot of the header logo at 4x, background made transparent; no single SVG of the full lockup exists on the site (the text is live HTML)	https://business.diia.gov.ua/ (header a.logo)
+logo-diia-business-mark.svg	Дія.Бізнес header icon, official SVG	https://business.diia.gov.ua/assets/img/icons/logo-black.svg
+logo-duitz.png	ДУІТЗ logo 512x512 PNG with transparency (largest available; no SVG on the site)	https://suitt.edu.ua/wp-content/uploads/2022/11/logo.png
+(not saved) ДУІТЗ header logo used on the page, smaller 150x183	https://suitt.edu.ua/wp-content/uploads/2022/05/logo2.png
