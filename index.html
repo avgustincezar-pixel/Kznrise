@@ -1172,7 +1172,7 @@ footer .brand img{width:26px;height:26px}
 (function(){
   var tabs=document.querySelectorAll('.tqt-b');if(!tabs.length)return;
   /* svcVid: послуга -> [[файл у media/ без розширення, підпис, 1 якщо без звуку], ...]. Вертикальні відео 9:16. */
-  var svcVid={sites:[['svc-site','Сайт Maxus Plus',1]],bot:[['svc-direct','ШІ-менеджер у Direct']],erp:[['svc-books','Облік документів'],['svc-stock','Склад і прибуток']]};
+  var svcVid={sites:[['svc-web','Як це працює',1],['svc-site','Сайт Maxus Plus',1]],apps:[['svc-apps','Застосунок для команди',1]],mail:[['svc-mail','Автоматизація пошти',1]],bot:[['svc-direct','ШІ-менеджер у Direct']],erp:[['svc-books','Облік документів'],['svc-stock','Склад і прибуток']]};
   var PREVIEW=!!window.KZN_PREVIEW;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
