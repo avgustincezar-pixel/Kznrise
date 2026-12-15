@@ -1,0 +1,5 @@
+Folder: KZN_Target/видео для сайта про автоматиззации / (trailing space in name)
+auto-1	reel1.mp4	45045896 bytes	27.2s	1080x1920	audio=yes	mean_volume: -22.4 dB	preview=1878266 bytes
+auto-2	reel2.mp4	43156160 bytes	27.6s	1080x1920	audio=yes	mean_volume: -22.4 dB	preview=1795365 bytes
+auto-3	reel3.mp4	37644804 bytes	25.4s	1080x1920	audio=yes	mean_volume: -22.4 dB	preview=1244783 bytes
+Non-video files: none
