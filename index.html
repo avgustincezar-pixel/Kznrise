@@ -209,6 +209,7 @@ h3{font-size:20px;line-height:1.2}
 .tq-vs:hover{background:var(--accent)}
 .tq-vs:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tq-vs svg{width:18px;height:18px}
+.tq-vs[hidden]{display:none}
 .tq-vs .on,.tq-vs[aria-pressed=true] .off{display:none}
 .tq-vs[aria-pressed=true] .on{display:block}
 .tq-vt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1170,8 +1171,8 @@ footer .brand img{width:26px;height:26px}
 <script>
 (function(){
   var tabs=document.querySelectorAll('.tqt-b');if(!tabs.length)return;
-  /* svcVid: послуга -> [[файл у media/ без розширення, підпис], ...]. Вертикальні відео 9:16 зі звуком. */
-  var svcVid={bot:[['svc-direct','ШІ-менеджер у Direct']],erp:[['svc-books','Облік документів'],['svc-stock','Склад і прибуток']]};
+  /* svcVid: послуга -> [[файл у media/ без розширення, підпис, 1 якщо без звуку], ...]. Вертикальні відео 9:16. */
+  var svcVid={sites:[['svc-site','Сайт Maxus Plus',1]],bot:[['svc-direct','ШІ-менеджер у Direct']],erp:[['svc-books','Облік документів'],['svc-stock','Склад і прибуток']]};
   var PREVIEW=!!window.KZN_PREVIEW;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
@@ -1185,7 +1186,7 @@ footer .brand img{width:26px;height:26px}
       el.innerHTML=h;
       var v=el.querySelector('video'),sb=el.querySelector('.tq-vs'),ts=el.querySelectorAll('.tq-vt button');
       function mute(m){v.muted=m;sb.setAttribute('aria-pressed',m?'false':'true');sb.setAttribute('aria-label',m?'Увімкнути звук':'Вимкнути звук')}
-      function set(k,play){var x=list[k];v.poster='media/'+x[0]+'.jpg';v.dataset.src='media/'+x[0]+'.mp4';v.setAttribute('aria-label','Відео: '+x[1]);
+      function set(k,play){var x=list[k];sb.hidden=!!x[2];v.poster='media/'+x[0]+'.jpg';v.dataset.src='media/'+x[0]+'.mp4';v.setAttribute('aria-label','Відео: '+x[1]);
         [].forEach.call(ts,function(t,n){t.setAttribute('aria-pressed',n===k?'true':'false')});
         if(play){v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.removeAttribute('src')}
       set(0,false);
