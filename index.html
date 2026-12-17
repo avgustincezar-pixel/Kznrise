@@ -186,9 +186,8 @@ h3{font-size:20px;line-height:1.2}
 .tq-cta .btn{margin-top:0}
 .tq-more{color:#fff;font-weight:700;font-size:15px;text-underline-offset:4px}
 .tq-more:hover{color:var(--accent)}
-@media(max-width:899px){.tq-b.is-on .tq-ar{transform:rotate(90deg)}}
-@media(min-width:900px){.tq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:10px 20px}.tq-b{grid-column:1}.tq-a{grid-column:2;grid-row:1/span 5;padding:36px 40px}
-.tq-b:nth-of-type(1){grid-row:1}.tq-b:nth-of-type(2){grid-row:2}.tq-b:nth-of-type(3){grid-row:3}.tq-b:nth-of-type(4){grid-row:4}.tq-b:nth-of-type(5){grid-row:5}}
+.tq-b.is-on .tq-ar{transform:rotate(90deg)}
+@media(min-width:900px){.tq-b{padding:18px 24px}.tq-a{padding:34px 40px 36px}}
 .tq[hidden]{display:none}
 .tqt{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:28px;padding:5px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
 .tqt+.tq{margin-top:18px}
@@ -201,9 +200,9 @@ h3{font-size:20px;line-height:1.2}
 .tq-t b{font-weight:600}
 .tq-t i{font-family:var(--body,inherit);font-style:normal;font-weight:400;font-size:14px;line-height:1.35;color:var(--muted);transition:color .2s}
 .tq-b.is-on .tq-t i{color:var(--muted-l)}
-.tq-v{width:min(230px,72%);align-self:center;display:flex;flex-direction:column;gap:10px}
+.tq-v{width:100%;align-self:stretch;display:flex;flex-direction:column;gap:10px}
 .tq-v:empty{display:none}
-.tq-vf{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--ink-2)}
+.tq-vf{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--ink-2)}
 .tq-vf video{width:100%;height:100%;object-fit:cover;display:block}
 .tq-vs{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:rgba(11,12,16,.72);color:#fff;cursor:pointer}
 .tq-vs:hover{background:var(--accent)}
@@ -218,8 +217,8 @@ h3{font-size:20px;line-height:1.2}
 .tq-v-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(255,255,255,.28);border-radius:14px;color:var(--muted-l);font-size:13px;line-height:1.35;text-align:center;padding:14px}
 .tq-v-ph b{font-family:var(--head);font-weight:600;font-size:14px;color:#fff}
 .tq-v-ph svg{width:40px;height:40px;color:var(--accent)}
-@media(min-width:900px){.tq-a.has-v{display:grid;grid-template-columns:minmax(0,1fr) 216px;grid-template-rows:auto 1fr auto;grid-template-areas:"lvl v" "s v" "cta v";gap:20px 32px;align-items:start}
-.tq-a.has-v .tq-lvl{grid-area:lvl}.tq-a.has-v .tq-s{grid-area:s}.tq-a.has-v .tq-v{grid-area:v;width:216px;align-self:center}.tq-a.has-v>.btn,.tq-a.has-v .tq-cta{grid-area:cta;justify-self:start;margin-top:0}}
+@media(min-width:900px){.tq-a.has-v{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto 1fr auto;grid-template-areas:"lvl v" "s v" "cta v";gap:18px 44px;align-items:start}
+.tq-a.has-v .tq-lvl{grid-area:lvl}.tq-a.has-v .tq-s{grid-area:s}.tq-a.has-v .tq-v{grid-area:v;align-self:center}.tq-a.has-v>.btn,.tq-a.has-v .tq-cta{grid-area:cta;justify-self:start;align-self:end;margin-top:0}}
 .quote{font-family:var(--head);font-weight:500;font-size:18px;margin-top:28px}
 
 /* team */
@@ -1171,8 +1170,8 @@ footer .brand img{width:26px;height:26px}
 <script>
 (function(){
   var tabs=document.querySelectorAll('.tqt-b');if(!tabs.length)return;
-  /* svcVid: послуга -> [[файл у media/ без розширення, підпис, 1 якщо без звуку], ...]. Вертикальні відео 9:16. */
-  var svcVid={audit:[['svc-audit','Аудит і стратегія',1]],traffic:[['svc-traffic','Трафік',1]],production:[['svc-prod','Продюсування',1]],outreach:[['svc-outreach','Outreach',1]],ai:[['svc-ai','Видимість у ШІ',1]],sites:[['svc-web','Як це працює',1],['svc-site','Сайт Maxus Plus',1]],apps:[['svc-apps','Застосунок для команди',1]],mail:[['svc-mail','Автоматизація пошти',1]],bot:[['svc-direct','ШІ-менеджер у Direct']],erp:[['svc-books','Облік документів'],['svc-stock','Склад і прибуток']]};
+  /* svcVid: послуга -> [[файл у media/ без розширення, підпис, 1 якщо без звуку], ...]. Горизонтальні відео 16:9. */
+  var svcVid={audit:[['svc-d01-audit','Аудит і стратегія']],traffic:[['svc-d02-traffic','Трафік']],production:[['svc-d03-production','Продюсування']],outreach:[['svc-d04-outreach','Outreach']],ai:[['svc-d05-ai','Видимість у ШІ']],sites:[['svc-d06-sites','Сайти і лендинги']],apps:[['svc-d07-apps','Застосунки']],bot:[['svc-d08-bot','Бот-менеджер']],mail:[['svc-d09-mail','Автоматизація пошти']],erp:[['svc-d10-erp','Фіноблік і ERP']]};
   var PREVIEW=!!window.KZN_PREVIEW;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
@@ -1196,7 +1195,7 @@ footer .brand img{width:26px;height:26px}
       if(io)io.observe(v);else{v.src=v.dataset.src;v.autoplay=true}
       el.parentNode.classList.add('has-v');
     }else if(PREVIEW){
-      el.innerHTML='<div class="tq-vf"><div class="tq-v-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg><b>'+el.dataset.name+'</b><span>Місце під вертикальне відео 9:16. На сайті з’явиться, коли буде файл.</span></div></div>';
+      el.innerHTML='<div class="tq-vf"><div class="tq-v-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg><b>'+el.dataset.name+'</b><span>Місце під відео 16:9. На сайті з’явиться, коли буде файл.</span></div></div>';
       el.parentNode.classList.add('has-v');
     }
   });
@@ -1206,6 +1205,8 @@ footer .brand img{width:26px;height:26px}
     [].forEach.call(bs,function(b){b.addEventListener('click',function(){
       stop(tq);
       [].forEach.call(bs,function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-expanded',on?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+      var r=b.getBoundingClientRect();
+      if(r.top<84||r.top>window.innerHeight*.55)window.scrollTo({top:window.scrollY+r.top-96,behavior:rm?'auto':'smooth'});
     });});
   });
   [].forEach.call(tabs,function(t){t.addEventListener('click',function(){
