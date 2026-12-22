@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://kznrise.com/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kznrise.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kznrise.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kznrise.com/"/>
+  </url>
+  <url><loc>https://kznrise.com/en/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kznrise.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kznrise.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kznrise.com/"/>
+  </url>
+  <url><loc>https://kznrise.com/blog/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kznrise.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kznrise.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kznrise.com/blog/"/>
+  </url>
+  <url><loc>https://kznrise.com/en/blog/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kznrise.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kznrise.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kznrise.com/blog/"/>
+  </url>
+  <url><loc>https://kznrise.com/blog/kzn-rise-duitz.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kznrise.com/blog/kzn-rise-duitz.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kznrise.com/en/blog/kzn-rise-duitz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kznrise.com/blog/kzn-rise-duitz.html"/>
+  </url>
+  <url><loc>https://kznrise.com/en/blog/kzn-rise-duitz.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://kznrise.com/blog/kzn-rise-duitz.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kznrise.com/en/blog/kzn-rise-duitz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kznrise.com/blog/kzn-rise-duitz.html"/>
+  </url>
+</urlset>
